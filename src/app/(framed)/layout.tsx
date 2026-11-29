@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { SiteFooter } from "@/components/layout/site-footer"
 import { FramedShell } from "./_components/framed-shell"
 
 /**
@@ -7,5 +8,5 @@ import { FramedShell } from "./_components/framed-shell"
  * Astro site (blog.shenxianovo.com), linked externally from the nav.
  */
 export default function FramedLayout({ children }: { children: ReactNode }) {
-  return <FramedShell>{children}</FramedShell>
+  return <FramedShell footer={<SiteFooter />}>{children}</FramedShell>
 }

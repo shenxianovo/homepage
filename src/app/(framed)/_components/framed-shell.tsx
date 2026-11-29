@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 import { PageTransition } from "@/components/layout/page-transition"
-import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { cn } from "@/lib/utils"
 import { MascotBackground } from "./mascot-background"
@@ -16,13 +15,15 @@ import { MascotBackground } from "./mascot-background"
  * only the inner page content swaps. That persistence is what lets the
  * header's layoutId nav pill slide between tabs.
  *
+ * The footer arrives from the server layout so it stays out of the client bundle.
+ *
  * Per-page differences are derived from the pathname instead of props, since
  * a layout cannot receive props from the page it wraps:
  * - Home (`/`) gets the original masked backdrop across the full frame and an
  *   unpadded main (Hero / HomeLinks manage their spacing).
  * - Every other framed page gets a padded main and no backdrop.
  */
-export function FramedShell({ children }: { children: ReactNode }) {
+export function FramedShell({ children, footer }: { children: ReactNode; footer: ReactNode }) {
   const pathname = usePathname()
   const isHome = pathname === "/"
 
@@ -43,7 +44,7 @@ export function FramedShell({ children }: { children: ReactNode }) {
           <main className={cn("flex flex-1 flex-col", !isHome && "px-6 py-10 sm:px-10 md:py-14")}>
             <PageTransition>{children}</PageTransition>
           </main>
-          <SiteFooter />
+          {footer}
         </div>
       </div>
     </div>

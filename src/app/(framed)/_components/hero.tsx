@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { PageHeading } from "@/components/layout/page-heading"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { site } from "@/data/site"
+import { cn } from "@/lib/utils"
 
 export function Hero() {
   return (
@@ -20,26 +21,30 @@ export function Hero() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-          <Button
-            size="lg"
-            className="h-12 rounded-full px-5 shadow-glow sm:px-6"
-            nativeButton={false}
-            role="link"
-            render={<Link href="/projects" />}
+          <Link
+            href="/projects"
+            className={cn(
+              buttonVariants({
+                size: "lg",
+                className: "h-12 rounded-full px-5 shadow-glow sm:px-6",
+              }),
+            )}
           >
             {site.projectsLabel}
             <ArrowRight className="size-4" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="h-12 rounded-full px-5 backdrop-blur-glass sm:px-6"
-            nativeButton={false}
-            role="link"
-            render={<Link href="/about" />}
+          </Link>
+          <Link
+            href="/about"
+            className={cn(
+              buttonVariants({
+                size: "lg",
+                variant: "outline",
+                className: "h-12 rounded-full px-5 backdrop-blur-glass sm:px-6",
+              }),
+            )}
           >
             {site.contactLabel}
-          </Button>
+          </Link>
         </div>
       </div>
 

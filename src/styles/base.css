@@ -50,7 +50,18 @@
   }
 }
 
+/* Plays whenever the theme icon becomes visible; next-themes disables transitions, not animations. */
+@keyframes theme-icon-enter {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .theme-icon {
+    animation: theme-icon-enter 0.2s;
+  }
   .page-enter {
     animation: enter 0.2s ease-out;
   }
