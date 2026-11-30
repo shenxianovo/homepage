@@ -7,7 +7,7 @@ type IconType = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>
 
 export const site = {
   name: "shenxianovo",
-  url: "https://pwq.cat",
+  url: "https://home.pwq.cat",
   blogUrl: "https://blog.shenxianovo.com",
   avatar: "/images/profile.jpg",
   greeting: "你好，我是",

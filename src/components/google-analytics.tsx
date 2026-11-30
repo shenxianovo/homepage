@@ -7,7 +7,7 @@ export function GoogleAnalytics() {
 
   return (
     <Script id="google-analytics" strategy="afterInteractive">
-      {`if (location.hostname === "pwq.cat" || location.hostname === "www.pwq.cat") {
+      {`if (location.hostname === "home.pwq.cat") {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag("js", new Date());

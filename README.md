@@ -1,6 +1,6 @@
 # 个人主页
 
-个人站点 [pwq.cat](https://pwq.cat)，使用 Next.js（静态导出）和 Velite（MDX / YAML）。
+个人站点 [home.pwq.cat](https://home.pwq.cat)，使用 Next.js（静态导出）和 Velite（MDX / YAML）。
 
 ## 命令
 
@@ -37,7 +37,7 @@ pnpm shoot        # Playwright 截图当前 dev 页面到 temp/shots/
 
 ## Google Analytics
 
-生产构建在 `pwq.cat` / `www.pwq.cat` 上通过 `src/components/google-analytics.tsx` 加载 GA4（测量 ID `G-VZL6X98PE1`），关闭 Google signals 与广告个性化信号。
+生产构建仅在 `home.pwq.cat` 上通过 `src/components/google-analytics.tsx` 加载 GA4（测量 ID `G-VZL6X98PE1`），关闭 Google signals 与广告个性化信号。
 
 ## 部署
 
