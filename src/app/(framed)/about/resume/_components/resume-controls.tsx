@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@ui-sdk/react/button"
 import { Download } from "lucide-react"
 import {
   createContext,
@@ -10,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { resumePage } from "@/data/site"
 import { cn } from "@/lib/utils"
 
@@ -70,35 +72,29 @@ export function ModeToggle({ className }: { className?: string }) {
   const { mode, setMode } = context
 
   return (
-    <fieldset className={cn("flex rounded-full border border-border bg-card p-[3px]", className)}>
-      <legend className="sr-only">{resumePage.modesLabel}</legend>
+    <ToggleGroup
+      variant="segment"
+      aria-label={resumePage.modesLabel}
+      value={[mode]}
+      onValueChange={([next]) => setMode(next as Mode)}
+      deselectable={false}
+      className={cn("rounded-full border border-border bg-card p-[3px]", className)}
+    >
       {(["brief", "full"] as const).map((id) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={mode === id}
-          onClick={() => setMode(id)}
-          className={cn(
-            "whitespace-nowrap rounded-full px-3 py-1 font-medium text-sm transition-colors lg:px-3.5",
-            focusRing,
-            mode === id
-              ? "bg-primary-soft text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
+        <ToggleGroupItem key={id} value={id} className="px-3 py-1 lg:px-3.5">
           {resumePage.modes[id]}
-        </button>
+        </ToggleGroupItem>
       ))}
-    </fieldset>
+    </ToggleGroup>
   )
 }
 
 export function PrintButton({ className }: { className?: string }) {
   return (
-    <button type="button" onClick={() => window.print()} className={cn(className, focusRing)}>
+    <Button onClick={() => window.print()} className={cn(className, focusRing)}>
       <Download aria-hidden="true" className="size-4 text-muted-foreground" />
       {resumePage.print}
-    </button>
+    </Button>
   )
 }
 

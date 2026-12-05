@@ -21,7 +21,7 @@ home.pwq.cat 个人网站 —— Next.js App Router（Home / About / Projects + 
 
 ## 技术栈
 
-Next.js 16 (App Router, Turbopack, static export) · React 19 · TypeScript · Tailwind v4（`@theme`，无配置文件）· shadcn/ui on **Base UI**（不是 Radix）· next-themes · Velite · Biome（不是 ESLint/Prettier）· GitHub Pages.
+Next.js 16 (App Router, Turbopack, static export) · React 19 · TypeScript · Tailwind v4（`@theme`，无配置文件）· shadcn/ui on **UI SDK**（`@ui-sdk/react`，beta；不是 Base UI / Radix，组件文档在 `node_modules/@ui-sdk/react/docs/llms.txt`）· next-themes · Velite · Biome（不是 ESLint/Prettier）· GitHub Pages.
 
 ## 目录 —— 动手前先看这里
 

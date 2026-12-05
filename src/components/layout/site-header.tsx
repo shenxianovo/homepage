@@ -6,6 +6,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { SmartLink } from "@/components/smart-link"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { navLinks, site } from "@/data/site"
 import { cn } from "@/lib/utils"
@@ -16,7 +17,7 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-20 flex items-center justify-between px-6 py-5 sm:px-10 print:hidden">
-      <SmartLink href="/" className="flex items-center" aria-label="首页">
+      <SmartLink href="/" className="flex items-center" aria-label={site.homeLabel}>
         <Image
           src={site.avatar}
           alt={site.name}
@@ -53,33 +54,37 @@ export function SiteHeader() {
         })}
       </nav>
 
-      <div className="flex items-center gap-2">
-        <ThemeToggle />
-        <button
-          type="button"
-          aria-label={open ? "关闭菜单" : "打开菜单"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex size-9 items-center justify-center rounded-full border border-border md:hidden"
-        >
-          {open ? <X className="size-4" /> : <Menu className="size-4" />}
-        </button>
-      </div>
-
-      {open ? (
-        <div className="absolute inset-x-4 top-full z-30 mt-2 flex flex-col gap-1 rounded-lg border border-border bg-popover p-3 shadow-md md:hidden">
-          {navLinks.map((link) => (
-            <SmartLink
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-medium text-sm hover:bg-muted"
-            >
-              {link.label}
-            </SmartLink>
-          ))}
+      {/* Escape, a press outside or picking a link closes the menu; focus returns to the trigger. */}
+      <Popover open={open} onOpenChange={setOpen}>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <PopoverTrigger
+            aria-label={site.menuLabel}
+            className="flex size-9 items-center justify-center rounded-full border border-border md:hidden"
+          >
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+          </PopoverTrigger>
         </div>
-      ) : null}
+
+        <PopoverContent
+          inline
+          aria-label={site.menuLabel}
+          className="absolute inset-x-4 top-full z-30 mt-2 w-auto gap-1 rounded-lg border border-border p-3 ring-0 md:hidden"
+        >
+          <nav className="flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <SmartLink
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-4 py-2.5 font-medium text-sm hover:bg-muted"
+              >
+                {link.label}
+              </SmartLink>
+            ))}
+          </nav>
+        </PopoverContent>
+      </Popover>
     </header>
   )
 }

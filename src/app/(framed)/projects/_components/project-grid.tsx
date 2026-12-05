@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react"
 import type { Project } from "#site/content"
-import { cn } from "@/lib/utils"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { projectsPage } from "@/data/site"
 import { ProjectCard } from "./project-card"
 
-const ALL = "全部"
+const ALL = projectsPage.all
 
 export function ProjectGrid({ projects, types }: { projects: Project[]; types: string[] }) {
   const [active, setActive] = useState(ALL)
@@ -18,23 +19,20 @@ export function ProjectGrid({ projects, types }: { projects: Project[]; types: s
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
+      <ToggleGroup
+        variant="chip"
+        aria-label={projectsPage.filtersLabel}
+        value={[active]}
+        onValueChange={([next]) => setActive(next)}
+        deselectable={false}
+        className="flex-wrap gap-2"
+      >
         {tabs.map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            onClick={() => setActive(tab)}
-            className={cn(
-              "rounded-full px-4 py-2 font-medium text-sm transition-colors",
-              active === tab
-                ? "bg-primary text-primary-foreground shadow-glow"
-                : "border border-border text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
+          <ToggleGroupItem key={tab} value={tab} className="px-4 py-2">
             {tab}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project) => (

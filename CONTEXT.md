@@ -63,5 +63,10 @@ _Avoid_: 卡片、时间线节点
 - **Token 三层** — `tokens.css`（oklch 原始变量，颜色唯一来源）→
   `theme.css`（映射成 Tailwind utilities）→ `base.css`（重置 + 特效，
   含 hero-feather 遮罩，旋钮说明见文件内注释）。改色只改 tokens.css。
+- **交互组件** — 弹出、切换等交互行为走 UI SDK（`@ui-sdk/react`），外观在
+  `src/components/ui/`：toggle 定义站点的两种胶囊样式，`segment`（带边框的轨道内）和
+  `chip`（独立药丸）；popover 的进出场用 `data-starting-style` / `data-ending-style`
+  过渡，不引 tw-animate-css。`globals.css` 第一行引入 `@ui-sdk/core/layer.css`，
+  让站点样式总能覆盖 UI SDK 的基础样式。
 - **品牌图标** — GitHub/LinkedIn/Bilibili 等品牌 SVG 手绘在
   `brand-icons.tsx`（icon 库因商标原因移除了品牌图标，别试图从库里引）。

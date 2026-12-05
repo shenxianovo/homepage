@@ -2,20 +2,23 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { Button } from "@/components/ui/button"
+import { site } from "@/data/site"
 
 /** Both icons are rendered; the `.dark` class set before first paint picks one, so no mount check is needed. */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (
-    <button
-      type="button"
-      aria-label="切换主题"
+    <Button
+      variant="ghost"
+      size="icon-lg"
+      aria-label={site.themeLabel}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="flex size-9 items-center justify-center rounded-full border border-border text-foreground transition-transform hover:-translate-y-0.5 hover:bg-muted"
+      className="rounded-full border-border text-foreground transition-transform hover:-translate-y-0.5 dark:hover:bg-muted"
     >
-      <Sun className="theme-icon size-4 dark:hidden" />
-      <Moon className="theme-icon hidden size-4 dark:block" />
-    </button>
+      <Sun className="theme-icon dark:hidden" />
+      <Moon className="theme-icon hidden dark:block" />
+    </Button>
   )
 }

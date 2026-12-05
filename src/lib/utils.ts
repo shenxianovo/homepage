@@ -14,3 +14,9 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+/**
+ * UI SDK parts also accept `className` as a function of their state. Wrappers that
+ * merge classes with `cn` would silently drop it, so they accept strings only.
+ */
+export type WithClassName<P> = Omit<P, "className"> & { className?: string }

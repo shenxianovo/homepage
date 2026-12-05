@@ -16,6 +16,9 @@ export const site = {
   description: "欢迎光临小站～随便看看，这里什么都有一点 Orz",
   projectsLabel: "我的项目",
   contactLabel: "认识一下",
+  homeLabel: "首页",
+  menuLabel: "菜单",
+  themeLabel: "切换主题",
   hero: {
     image: "/images/hero-mascot.png",
     alt: "背景图",
@@ -36,7 +39,7 @@ export const site = {
 } as const
 
 export const navLinks: { label: string; href: string }[] = [
-  { label: "首页", href: "/" },
+  { label: site.homeLabel, href: "/" },
   { label: "关于", href: "/about" },
   { label: "项目", href: "/projects" },
   { label: "博客", href: site.blogUrl },
@@ -109,6 +112,7 @@ export const playlist = {
   learning: "在听，还在学",
   openIn: (platform: string) => `在 ${platform} 打开`,
   empty: "没有匹配的歌，换个关键词试试。",
+  planTipLabel: "怎么唱",
   plan: {
     original: { text: "原调", tip: "按原八度唱" },
     out: { text: "超出", tip: "点歌机最多 ±6 key，怎么调都放不进我的音域" },
@@ -116,6 +120,11 @@ export const playlist = {
     keyTip: (key: number, octaveDown: boolean) =>
       `点歌机${key > 0 ? "升" : "降"} ${Math.abs(key)} key，${octaveDown ? "自己低八度唱" : "按原八度唱"}`,
   },
+}
+
+export const projectsPage = {
+  all: "全部",
+  filtersLabel: "按类型筛选",
 }
 
 export const resumePage = {

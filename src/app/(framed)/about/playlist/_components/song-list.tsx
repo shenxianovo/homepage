@@ -3,6 +3,11 @@
 import { ArrowUp, Dices, Headphones, MicVocal, Search } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { Song } from "#site/content"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Toggle } from "@/components/ui/toggle"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { myVocalRange, playlist } from "@/data/site"
 import { platformFor } from "@/lib/platform-icons"
 import { cn } from "@/lib/utils"
@@ -38,7 +43,7 @@ function planChip(plan?: TransposePlan) {
 }
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+  "focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-solid focus-visible:outline-offset-2"
 
 export function SongList({ songs }: { songs: Song[] }) {
   const [query, setQuery] = useState("")
@@ -145,57 +150,45 @@ export function SongList({ songs }: { songs: Song[] }) {
     })
   }
 
-  const chipClass = (active: boolean) =>
-    cn(
-      "flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 font-medium text-sm transition-colors",
-      focusRing,
-      active
-        ? "bg-primary text-primary-foreground shadow-glow"
-        : "border border-border text-muted-foreground hover:bg-muted hover:text-foreground",
-    )
-
   const filterControls = (
     <>
-      <fieldset className="flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-border p-[3px] [scrollbar-width:none] md:order-1 md:shrink-0">
-        <legend className="sr-only">{playlist.filtersLabel}</legend>
+      <ToggleGroup
+        variant="segment"
+        aria-label={playlist.filtersLabel}
+        value={[filter]}
+        onValueChange={([next]) => setFilter(next as Filter)}
+        deselectable={false}
+        className="max-w-full gap-0.5 overflow-x-auto rounded-full border border-border p-[3px] [scrollbar-width:none] md:order-1 md:shrink-0"
+      >
         {FILTERS.map((id) => (
-          <button
+          <ToggleGroupItem
             key={id}
-            type="button"
-            aria-pressed={filter === id}
+            value={id}
             aria-controls="playlist-songs"
-            onClick={() => {
-              setFilter(id)
-              setPicked(null)
-            }}
-            className={cn(
-              "flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 font-medium text-sm transition-colors md:h-8",
-              focusRing,
-              filter === id
-                ? "bg-primary-soft text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            // Pressing the current filter changes no value but still clears a random pick.
+            onClick={() => setPicked(null)}
+            className="h-9 px-3 md:h-8"
           >
             {playlist.filters[id]}
             <span className="font-mono text-[11px] text-muted-foreground">
               {id === "all" ? searched.length : searched.filter((s) => s.kind === id).length}
             </span>
-          </button>
+          </ToggleGroupItem>
         ))}
-      </fieldset>
-      <button
-        type="button"
-        aria-pressed={learnedOnly}
-        aria-controls="playlist-songs"
-        onClick={() => {
-          setLearnedOnly((v) => !v)
+      </ToggleGroup>
+      <Toggle
+        variant="chip"
+        pressed={learnedOnly}
+        onPressedChange={(pressed) => {
+          setLearnedOnly(pressed)
           setPicked(null)
         }}
-        className={cn(chipClass(learnedOnly), "md:order-2")}
+        aria-controls="playlist-songs"
+        className="h-10 px-3.5 md:order-2"
       >
-        <MicVocal aria-hidden="true" className="size-4" />
+        <MicVocal aria-hidden="true" />
         {playlist.learnedOnly}
-      </button>
+      </Toggle>
     </>
   )
 
@@ -207,37 +200,37 @@ export function SongList({ songs }: { songs: Song[] }) {
         className="sticky top-0 z-20 -mx-6 flex flex-wrap items-center gap-2 border-border border-y bg-card/90 px-6 py-2.5 backdrop-blur-md sm:-mx-10 sm:px-10 md:py-3"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 md:contents">
-          <label className="relative min-w-0 flex-1 md:min-w-56 md:max-w-xs">
-            <span className="sr-only">{playlist.searchLabel}</span>
+          <div className="relative min-w-0 flex-1 md:min-w-56 md:max-w-xs">
             <Search
               aria-hidden="true"
-              className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
             />
-            <input
+            <Input
               type="search"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value)
                 setPicked(null)
               }}
+              aria-label={playlist.searchLabel}
               aria-controls="playlist-songs"
               placeholder={playlist.searchPlaceholder}
-              className="h-10 w-full rounded-full border border-border bg-background py-2 pr-4 pl-10 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="h-10 rounded-full border-border bg-background py-2 pr-4 pl-10 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring dark:bg-background"
             />
-          </label>
-          <button
-            type="button"
+          </div>
+          <Button
+            variant="chip"
             onClick={pickRandom}
             disabled={pickable.length === 0}
             aria-label={playlist.random}
             className={cn(
-              chipClass(false),
-              "w-10 justify-center px-0 disabled:cursor-not-allowed disabled:opacity-40 md:order-3 md:w-auto md:px-3.5",
+              "h-10 w-10 px-0 font-medium text-sm disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-40 md:order-3 md:w-auto md:px-3.5",
+              focusRing,
             )}
           >
-            <Dices aria-hidden="true" className="size-4" />
+            <Dices aria-hidden="true" />
             <span className="hidden md:inline">{playlist.random}</span>
-          </button>
+          </Button>
           <a
             href="#playlist-top"
             aria-label={playlist.backToTop}
@@ -263,70 +256,84 @@ export function SongList({ songs }: { songs: Song[] }) {
       {/* Phones keep only the search row sticky; filters are set once, then scroll away. */}
       <div className="mt-3 flex flex-wrap items-center gap-2 md:hidden">{filterControls}</div>
 
-      <div className="mt-2 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
-        <nav
-          ref={navRef}
-          aria-label={playlist.artistsLabel}
-          className="sticky top-[calc(var(--bar-h,4rem)+0.5rem)] hidden max-h-[calc(100dvh-var(--bar-h,4rem)-2rem)] self-start overflow-y-auto py-3 text-[13px] [scrollbar-width:thin] lg:block"
-        >
-          {groups.map((group) => (
-            <a
-              key={group.id}
-              href={`#${group.id}`}
-              aria-current={activeGroup === group.id ? "location" : undefined}
-              className={cn(
-                "flex justify-between gap-2 whitespace-nowrap rounded-md px-2.5 py-1 transition-colors",
-                activeGroup === group.id
-                  ? "bg-primary-soft font-semibold text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              <span className="truncate">{group.artist}</span>
-              <span className="font-mono text-muted-foreground/70 text-xs">
-                {group.songs.length}
-              </span>
-            </a>
-          ))}
-        </nav>
-
-        <div id="playlist-songs" className="max-w-5xl">
-          {groups.map((group) => (
-            <section
-              key={group.id}
-              id={group.id}
-              data-group
-              aria-labelledby={`${group.id}-name`}
-              className="scroll-mt-[var(--bar-h,4rem)]"
-            >
-              {/* An opaque band: the frame is translucent over a gradient, so no fill can blend in. */}
-              <div className="sticky top-[var(--bar-h,4rem)] z-10 -mx-3 mt-3 flex items-baseline gap-2 rounded-md bg-muted px-3 py-1.5">
-                <h2 id={`${group.id}-name`} className="font-bold font-sans text-[15px]">
-                  {group.artist}
-                </h2>
-                <span className="text-muted-foreground text-xs">
-                  {playlist.groupCount(group.songs.length)}
+      {/* One explanation popover serves every row's chip; each chip passes its text as the payload.
+          Rows sit inside it so their triggers render complete on the server. */}
+      <Popover openOnHover delay={150} closeDelay={100}>
+        <div className="mt-2 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+          <nav
+            ref={navRef}
+            aria-label={playlist.artistsLabel}
+            className="sticky top-[calc(var(--bar-h,4rem)+0.5rem)] hidden max-h-[calc(100dvh-var(--bar-h,4rem)-2rem)] self-start overflow-y-auto py-3 text-[13px] [scrollbar-width:thin] lg:block"
+          >
+            {groups.map((group) => (
+              <a
+                key={group.id}
+                href={`#${group.id}`}
+                aria-current={activeGroup === group.id ? "location" : undefined}
+                className={cn(
+                  "flex justify-between gap-2 whitespace-nowrap rounded-md px-2.5 py-1 transition-colors",
+                  activeGroup === group.id
+                    ? "bg-primary-soft font-semibold text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                <span className="truncate">{group.artist}</span>
+                <span className="font-mono text-muted-foreground/70 text-xs">
+                  {group.songs.length}
                 </span>
-              </div>
-              <ul>
-                {group.songs.map((song) => (
-                  <SongRow
-                    key={song.key}
-                    song={song}
-                    picked={picked === song.key}
-                    rowRef={(el) => {
-                      if (el) rowRefs.current.set(song.key, el)
-                      else rowRefs.current.delete(song.key)
-                    }}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
-          {visible.length === 0 ? (
-            <p className="py-10 text-muted-foreground">{playlist.empty}</p>
-          ) : null}
+              </a>
+            ))}
+          </nav>
+
+          <div id="playlist-songs" className="max-w-5xl">
+            {groups.map((group) => (
+              <section
+                key={group.id}
+                id={group.id}
+                data-group
+                aria-labelledby={`${group.id}-name`}
+                className="scroll-mt-[var(--bar-h,4rem)]"
+              >
+                {/* An opaque band: the frame is translucent over a gradient, so no fill can blend in. */}
+                <div className="sticky top-[var(--bar-h,4rem)] z-10 -mx-3 mt-3 flex items-baseline gap-2 rounded-md bg-muted px-3 py-1.5">
+                  <h2 id={`${group.id}-name`} className="font-bold font-sans text-[15px]">
+                    {group.artist}
+                  </h2>
+                  <span className="text-muted-foreground text-xs">
+                    {playlist.groupCount(group.songs.length)}
+                  </span>
+                </div>
+                <ul>
+                  {group.songs.map((song) => (
+                    <SongRow
+                      key={song.key}
+                      song={song}
+                      picked={picked === song.key}
+                      rowRef={(el) => {
+                        if (el) rowRefs.current.set(song.key, el)
+                        else rowRefs.current.delete(song.key)
+                      }}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+            {visible.length === 0 ? (
+              <p className="py-10 text-muted-foreground">{playlist.empty}</p>
+            ) : null}
+          </div>
         </div>
-      </div>
+
+        {/* Hover on desktop, tap on phones; Escape or a press outside closes it. */}
+        <PopoverContent
+          aria-label={playlist.planTipLabel}
+          side="top"
+          collisionPadding={12}
+          className="w-auto max-w-64 px-3 py-2 text-muted-foreground text-xs"
+        >
+          {(state) => state.payload as string}
+        </PopoverContent>
+      </Popover>
     </div>
   )
 }
@@ -346,8 +353,6 @@ function SongRow({
   const chip = planChip(song.plan)
   const plan = song.plan
   const StatusIcon = learning ? Headphones : MicVocal
-  // Phones can't hover, so tapping the chip reveals its explanation.
-  const [showTip, setShowTip] = useState(false)
 
   const titleText = (
     <>
@@ -425,12 +430,9 @@ function SongRow({
         <span className="max-md:hidden" />
       )}
       {chip ? (
-        <button
-          type="button"
-          title={chip.tip}
+        <PopoverTrigger
+          payload={chip.tip}
           aria-label={`${chip.text}：${chip.tip}`}
-          aria-expanded={showTip}
-          onClick={() => setShowTip((v) => !v)}
           className={cn(
             "cursor-help justify-self-start whitespace-nowrap rounded-md px-2 py-0.5 text-xs max-md:col-start-3 max-md:row-start-1",
             focusRing,
@@ -438,13 +440,10 @@ function SongRow({
           )}
         >
           {chip.text}
-        </button>
+        </PopoverTrigger>
       ) : (
         <span className="max-md:col-start-3 max-md:row-start-1" />
       )}
-      {chip && showTip ? (
-        <p className="col-start-2 col-end-[-1] text-muted-foreground text-xs">{chip.tip}</p>
-      ) : null}
     </li>
   )
 }
