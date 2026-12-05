@@ -46,14 +46,33 @@ const songs = defineCollection({
   }),
 })
 
+/** Table of contents for the resume, read from its `<ResumeSection id title>` tags. */
+function resumeSections(source: string) {
+  return source
+    .split(/(?=<ResumeSection\b)/)
+    .filter((chunk) => chunk.startsWith("<ResumeSection"))
+    .map((chunk) => {
+      const tag = chunk.slice(0, chunk.indexOf(">"))
+      const id = tag.match(/\bid="([^"]+)"/)?.[1]
+      const title = tag.match(/\btitle="([^"]+)"/)?.[1]
+      if (!id || !title) throw new Error(`ResumeSection needs id and title: ${tag}`)
+      return { id, title, entries: (chunk.match(/<ResumeEntry\b/g) ?? []).length }
+    })
+}
+
 const resumes = defineCollection({
   name: "Resume",
   pattern: "resume.mdx",
-  schema: s.object({
-    title: s.string().max(120),
-    description: s.string().max(280),
-    content: s.mdx(),
-  }),
+  schema: s
+    .object({
+      title: s.string().max(120),
+      description: s.string().max(280),
+      // Quick facts shown above the sections.
+      facts: s.array(s.object({ label: s.string(), value: s.string() })).default([]),
+      raw: s.raw(),
+      content: s.mdx(),
+    })
+    .transform(({ raw, ...data }) => ({ ...data, sections: resumeSections(raw) })),
 })
 
 export default defineConfig({

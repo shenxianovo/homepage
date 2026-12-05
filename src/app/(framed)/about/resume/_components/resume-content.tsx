@@ -1,8 +1,8 @@
-import { ChevronDown } from "lucide-react"
 import type { ComponentType, ReactNode } from "react"
 import { Fragment, jsx, jsxs } from "react/jsx-runtime"
 
 type ResumeSectionProps = {
+  id: string
   title: string
   description?: string
   children: ReactNode
@@ -17,64 +17,57 @@ type ResumeEntryProps = {
   children: ReactNode
 }
 
+// Direct-child selectors only: entries nest their own body and tag list.
 const bodyClasses =
-  "space-y-4 text-muted-foreground leading-relaxed [&>p>strong]:text-foreground [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul]:list-disc [&>ul>li]:pl-1 [&_a]:font-medium [&_a]:text-primary [&_a]:underline-offset-4 [&_a:hover]:underline"
+  "space-y-3 text-muted-foreground leading-relaxed [&>ul>li]:pl-1 [&>ul>li]:marker:text-primary [&>ul]:list-disc [&>ul]:space-y-1.5 [&>ul]:pl-5 [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:font-medium [&_a]:text-primary-dark [&_a]:underline-offset-4 [&_a:hover]:underline dark:[&_a]:text-primary"
 
-function ResumeSection({ title, description, children }: ResumeSectionProps) {
+function ResumeSection({ id, title, description, children }: ResumeSectionProps) {
   return (
-    <details className="group/section overflow-hidden rounded-panel border border-glass-border bg-glass shadow-sm backdrop-blur-glass transition-shadow open:shadow-md">
-      <summary className="flex cursor-pointer list-none items-center gap-4 p-5 marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
-        <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
-          <span className="shrink-0 font-bold font-display text-2xl">{title}</span>
-          {description ? (
-            <span className="text-muted-foreground text-sm">{description}</span>
-          ) : null}
-        </span>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary transition-transform group-open/section:rotate-180">
-          <ChevronDown className="size-4" />
-        </span>
-      </summary>
-
-      <div className={`border-border border-t p-5 sm:p-6 ${bodyClasses}`}>{children}</div>
-    </details>
+    <section id={id} className="scroll-mt-20 lg:scroll-mt-8 [&+&]:mt-12">
+      <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold font-display text-2xl tracking-tight">
+        {title}
+        {description ? (
+          <span className="font-normal font-sans text-muted-foreground text-sm tracking-normal">
+            {description}
+          </span>
+        ) : null}
+      </h2>
+      <div className={`mt-3 ${bodyClasses}`}>{children}</div>
+    </section>
   )
 }
 
 function ResumeEntry({ title, role, period, summary, tags = [], children }: ResumeEntryProps) {
   return (
-    <details className="group/entry overflow-hidden rounded-lg border border-border bg-card/45 transition-colors open:bg-card/70">
-      <summary className="flex cursor-pointer list-none items-start gap-4 p-4 marker:content-none sm:p-5 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0 flex-1">
-          {period ? (
-            <span className="font-medium text-primary text-xs tracking-wide">{period}</span>
-          ) : null}
-          <span className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-            <span className="font-bold font-display text-foreground text-xl">{title}</span>
-            {role ? <span className="text-muted-foreground text-sm">{role}</span> : null}
-          </span>
-          {summary ? (
-            <span className="mt-3 block text-foreground leading-relaxed">{summary}</span>
-          ) : null}
-          {tags.length > 0 ? (
-            <span className="mt-4 flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-muted px-2.5 py-1 font-medium text-muted-foreground text-xs"
-                >
-                  {tag}
-                </span>
-              ))}
-            </span>
-          ) : null}
-        </span>
-        <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary transition-transform group-open/entry:rotate-180">
-          <ChevronDown className="size-4" />
-        </span>
-      </summary>
-
-      <div className={`border-border border-t px-4 py-5 sm:px-5 ${bodyClasses}`}>{children}</div>
-    </details>
+    <article className="grid gap-1 border-border border-t py-5 first-of-type:border-t-0 first-of-type:pt-2 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-6 print:break-inside-avoid">
+      {period ? (
+        <p className="pt-1 font-mono text-muted-foreground/80 text-xs leading-relaxed">{period}</p>
+      ) : (
+        <span />
+      )}
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-bold text-foreground text-lg">{title}</span>
+          {role ? <span className="text-sm">{role}</span> : null}
+        </p>
+        {summary ? <p className="mt-1.5 text-foreground">{summary}</p> : null}
+        <div className={`mt-3 group-data-[mode=brief]/resume:hidden ${bodyClasses}`}>
+          {children}
+        </div>
+        {tags.length > 0 ? (
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-primary-soft px-2.5 py-0.5 font-medium text-primary-dark text-xs dark:text-primary"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </article>
   )
 }
 
@@ -91,13 +84,11 @@ export function ResumeContent({ code }: { code: string }) {
   const Content = compileMdx(code).default
 
   return (
-    <div className="space-y-4">
-      <Content
-        components={{
-          ResumeEntry: ResumeEntry as ComponentType<never>,
-          ResumeSection: ResumeSection as ComponentType<never>,
-        }}
-      />
-    </div>
+    <Content
+      components={{
+        ResumeEntry: ResumeEntry as ComponentType<never>,
+        ResumeSection: ResumeSection as ComponentType<never>,
+      }}
+    />
   )
 }

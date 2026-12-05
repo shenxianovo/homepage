@@ -1,13 +1,11 @@
 import { songs } from "#site/content"
 
 /**
- * All songs sorted by artist then title, so one artist's songs sit together
- * regardless of the order they're appended to songs.yaml.
+ * All songs sorted by first artist then title, so the playlist can group
+ * consecutive songs by `artist[0]` regardless of the order in songs.yaml.
  */
 export function getSongs() {
   return [...songs].sort(
-    (a, b) =>
-      a.artist.join(" ").localeCompare(b.artist.join(" "), "ja") ||
-      a.title.localeCompare(b.title, "ja"),
+    (a, b) => a.artist[0].localeCompare(b.artist[0], "ja") || a.title.localeCompare(b.title, "ja"),
   )
 }

@@ -1,9 +1,14 @@
 ---
 title: Resume
 description: 阿巴阿巴... _(:з」∠)_
+facts:
+  - { label: 毕业, value: 2027.06 · 本科 }
+  - { label: 方向, value: 全栈 / 研发效能 }
+  - { label: 坐标, value: 上海 }
+  - { label: 语言, value: CET-6 602 · N2 }
 ---
 
-<ResumeSection title="基本情况" description="先简单认识一下">
+<ResumeSection id="basic" title="基本情况" description="先简单认识一下">
 
 你好，我是谢羿衡，武汉大学人工智能专业大四学生，目前在上海实习。
 
@@ -16,23 +21,7 @@ description: 阿巴阿巴... _(:з」∠)_
 
 </ResumeSection>
 
-<ResumeSection title="教育经历">
-
-<ResumeEntry
-  title="武汉大学"
-  role="人工智能 · 本科"
-  period="2023.09 — 2027.06"
-  summary=""
-  tags={["人工智能", "CET-6 602", "JLPT N2"]}
->
-
-预计 2027 年 6 月毕业，本科毕业直接工作。在学校参与维护一个校内课程资料仓库 [OpenWHU](https://github.com/openwhu)。
-
-</ResumeEntry>
-
-</ResumeSection>
-
-<ResumeSection title="实习经历" description="目前三段，产品和研发都干过">
+<ResumeSection id="internships" title="实习经历" description="目前三段，产品和研发都干过">
 
 <ResumeEntry
   title="字节跳动 Data-AML · ModelHub"
@@ -82,7 +71,7 @@ description: 阿巴阿巴... _(:з」∠)_
 
 </ResumeSection>
 
-<ResumeSection title="个人项目" description="平时做的一些玩具，也算是兴趣">
+<ResumeSection id="projects" title="个人项目" description="平时做的一些玩具，也算是兴趣">
 
 <ResumeEntry
   title="Orisumi"
@@ -122,7 +111,23 @@ description: 阿巴阿巴... _(:з」∠)_
 
 </ResumeSection>
 
-<ResumeSection title="其他" description="代码之外的一些事">
+<ResumeSection id="education" title="教育经历">
+
+<ResumeEntry
+  title="武汉大学"
+  role="人工智能 · 本科"
+  period="2023.09 — 2027.06"
+  summary=""
+  tags={["人工智能", "CET-6 602", "JLPT N2"]}
+>
+
+预计 2027 年 6 月毕业，本科毕业直接工作。在学校参与维护一个校内课程资料仓库 [OpenWHU](https://github.com/openwhu)。
+
+</ResumeEntry>
+
+</ResumeSection>
+
+<ResumeSection id="other" title="其他" description="代码之外的一些事">
 
 <ResumeEntry
   title="武汉大学动漫协会"

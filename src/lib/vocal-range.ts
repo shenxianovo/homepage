@@ -26,35 +26,44 @@ export function parseRange(range: string): { low: number; high: number } {
   return { low, high }
 }
 
-export type TransposePlan = { fits: true; label: string } | { fits: false }
+/**
+ * How to fit a song into my range at karaoke. `octaveDown` is sung by me
+ * (keeps the key, still sounds like the song); `key` is set on the machine,
+ * negative for down. The song lands `shift` semitones lower overall.
+ */
+export type TransposePlan =
+  | { fits: true; octaveDown: boolean; key: number; shift: number }
+  | { fits: false }
 
-/** Karaoke machines only go down 6 keys; beyond that you sing an octave down. */
-const MAX_KEY_DOWN = 6
+/** Karaoke machines go at most 6 keys either way; beyond that you sing an octave down. */
+const MAX_KEY = 6
 
 /**
- * Finds the shift that fits `songRange` inside `myRange`, and names it in the
- * terms you'd actually use at karaoke: 原调 / 降八度 / 降N / 降八度再降N.
- * Octave-down keeps the song's key (it still sounds like the original), so
- * key-preserving options win over any machine key change; after that, the
- * smaller key change wins, preferring no-octave within the same key amount.
+ * Finds the shift that fits `songRange` inside `myRange`. Key-preserving
+ * options win over any machine key change: original, then octave down. After
+ * that the smallest machine key change wins (±k is the same distance on the
+ * machine), preferring no octave, then octave down corrected back up by k
+ * (a bare octave overshoots the low end), then octave down plus k down.
  */
 export function planTranspose(songRange: string, myRange: string): TransposePlan {
   const song = parseRange(songRange)
   const mine = parseRange(myRange)
 
   const fitsWith = (shift: number) => song.high - shift <= mine.high && song.low - shift >= mine.low
-
-  // Key-preserving options first — an octave down still sounds like the song.
-  if (fitsWith(0)) return { fits: true, label: "原调" }
-  if (fitsWith(12)) return { fits: true, label: "降八度" }
-
-  // Otherwise the smallest machine key change (±k has the same "distance" on
-  // the machine): plain 降k, then octave-down corrected back up by k (for
-  // songs where a bare octave overshoots below the low end), then octave+降k.
-  for (let key = 1; key <= MAX_KEY_DOWN; key++) {
-    if (fitsWith(key)) return { fits: true, label: `降${key}` }
-    if (fitsWith(12 - key)) return { fits: true, label: `降八度再升${key}` }
-    if (fitsWith(12 + key)) return { fits: true, label: `降八度再降${key}` }
+  const candidates: { octaveDown: boolean; key: number }[] = [
+    { octaveDown: false, key: 0 },
+    { octaveDown: true, key: 0 },
+  ]
+  for (let k = 1; k <= MAX_KEY; k++) {
+    candidates.push(
+      { octaveDown: false, key: -k },
+      { octaveDown: true, key: k },
+      { octaveDown: true, key: -k },
+    )
+  }
+  for (const { octaveDown, key } of candidates) {
+    const shift = (octaveDown ? 12 : 0) - key
+    if (fitsWith(shift)) return { fits: true, octaveDown, key, shift }
   }
   return { fits: false }
 }

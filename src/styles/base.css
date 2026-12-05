@@ -31,6 +31,11 @@
   }
 }
 
+/* Printing (the resume's "导出 PDF") gets paper margins; the frame itself is flattened in print. */
+@page {
+  margin: 16mm 14mm;
+}
+
 /* Preserve the original full-frame coordinate system for the tilted ellipse.
    Position, radii, rotation and blur are defined in mascot-background.tsx. */
 .hero-feather {

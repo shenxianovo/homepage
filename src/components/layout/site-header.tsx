@@ -15,7 +15,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="relative z-20 flex items-center justify-between px-6 py-5 sm:px-10">
+    <header className="relative z-20 flex items-center justify-between px-6 py-5 sm:px-10 print:hidden">
       <SmartLink href="/" className="flex items-center" aria-label="首页">
         <Image
           src={site.avatar}

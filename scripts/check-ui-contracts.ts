@@ -24,11 +24,13 @@ for (const name of ["panel", "frame"]) {
   assert.equal(cn(radius, "rounded-full"), "rounded-full", "Callers can override custom radii")
 }
 
-const details = resume.match(/<details\b[^>]*>/g) ?? []
-assert.ok(details.length > 0, "The resume must retain its expandable sections and entries")
-for (const tag of details) {
-  assert.equal(/\sopen(?:\s|=|>)/.test(tag), false, "Resume content starts collapsed")
-}
+// The resume reads as one expanded page; its table of contents is derived from
+// the MDX at build time, so every in-page link must land on a rendered section.
+assert.equal(/<details\b/.test(resume), false, "Resume content is expanded, not folded")
+const anchors = [...resume.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])
+const sections = [...resume.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((match) => match[1])
+assert.ok(sections.length > 0, "The resume renders its sections")
+assert.deepEqual(anchors, sections, "The table of contents lists every resume section in order")
 
 const content: { draft: boolean }[] = JSON.parse(await readFile(".velite/projects.json", "utf8"))
 assert.equal(
@@ -38,5 +40,5 @@ assert.equal(
 )
 
 console.log(
-  "PASS: initial render visibility, custom radius merge, collapsed resume and project cards",
+  "PASS: initial render visibility, custom radius merge, resume anchors and project cards",
 )
