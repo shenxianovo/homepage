@@ -11,12 +11,7 @@ export function Hero() {
       <div className="relative z-10 mx-6 sm:mx-10 md:w-[46%]">
         <PageHeading eyebrow={site.greeting} title={site.name} size="hero" />
 
-        <p className="mt-5 text-balance font-medium text-xl leading-relaxed sm:text-2xl">
-          <span className="inline-block text-primary">{site.taglineCn}</span>{" "}
-          <span className="inline-block">{site.taglineCnRest}</span>
-        </p>
-
-        <p className="mt-4 max-w-md text-pretty text-muted-foreground leading-7">
+        <p className="mt-5 max-w-md text-pretty text-lg text-muted-foreground leading-relaxed">
           {site.description}
         </p>
 

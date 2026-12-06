@@ -33,11 +33,17 @@ export function JsonLd() {
       image: `${site.url}${site.avatar}`,
       description: site.description,
       jobTitle: "Developer",
-      alumniOf: {
+      affiliation: {
         "@type": "CollegeOrUniversity",
         name: "Wuhan University",
       },
-      knowsAbout: ["Software Development", "Artificial Intelligence", "Web Development"],
+      knowsAbout: [
+        "Software Engineering",
+        "Full-Stack Development",
+        "AI Infrastructure",
+        "Developer Productivity",
+        "Observability",
+      ],
       sameAs,
     },
     {

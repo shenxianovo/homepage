@@ -1,7 +1,5 @@
 "use client"
 
-import { Button } from "@ui-sdk/react/button"
-import { Download } from "lucide-react"
 import {
   createContext,
   type ReactNode,
@@ -86,15 +84,6 @@ export function ModeToggle({ className }: { className?: string }) {
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
-  )
-}
-
-export function PrintButton({ className }: { className?: string }) {
-  return (
-    <Button onClick={() => window.print()} className={cn(className, focusRing)}>
-      <Download aria-hidden="true" className="size-4 text-muted-foreground" />
-      {resumePage.print}
-    </Button>
   )
 }
 

@@ -39,7 +39,7 @@ function ResumeSection({ id, title, description, children }: ResumeSectionProps)
 
 function ResumeEntry({ title, role, period, summary, tags = [], children }: ResumeEntryProps) {
   return (
-    <article className="grid gap-1 border-border border-t py-5 first-of-type:border-t-0 first-of-type:pt-2 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-6 print:break-inside-avoid">
+    <article className="grid gap-1 border-border border-t py-5 first-of-type:border-t-0 first-of-type:pt-2 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-6">
       {period ? (
         <p className="pt-1 font-mono text-muted-foreground/80 text-xs leading-relaxed">{period}</p>
       ) : (

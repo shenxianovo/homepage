@@ -3,19 +3,19 @@ title: Resume
 description: 阿巴阿巴... _(:з」∠)_
 facts:
   - { label: 毕业, value: 2027.06 · 本科 }
-  - { label: 方向, value: 全栈 / 研发效能 }
-  - { label: 坐标, value: 上海 }
-  - { label: 语言, value: CET-6 602 · N2 }
+  - { label: 方向, value: 后端 / 全栈 }
+  - { label: 坐标, value: 武汉 }
+  - { label: 语言, value: CET-6 602 · JLPT N2 合格 }
 ---
 
 <ResumeSection id="basic" title="基本情况" description="先简单认识一下">
 
-你好，我是谢羿衡，武汉大学人工智能专业大四学生，目前在上海实习。
+你好，我是谢羿衡，武汉大学人工智能专业大四学生，目前在武汉准备毕设和找工作。
 
 古法学过 C# 和 Python。剩下全是用 AI 蹬的：Go、TypeScript、React、Next.js、Swift……
 
-- **现在：** 在字节跳动 Data-AML 实习，做大模型统一接入平台 ModelHub
-- **想做的事：** 全栈、研发效能、可观测。比起被岗位角色限制，我更想围绕问题本身做事。
+- **现在：** 在校完成毕业设计（Orisumi）与个人项目，准备 2027 届求职
+- **想做的事：** 后端、全栈、研发效能与可观测。前后端、客户端到嵌入式都能上手，比起被岗位角色限制，更想围绕问题本身把东西做完。
 - **联系方式：** [shenxianovo@outlook.com](mailto:shenxianovo@outlook.com) · [GitHub](https://github.com/shenxianovo)
 - **给 Agent：** 更完整的经历和想法写在 [shenxianovo/me](https://github.com/shenxianovo/me)，从 ME.md 按索引读。
 
@@ -26,15 +26,14 @@ facts:
 <ResumeEntry
   title="字节跳动 Data-AML · ModelHub"
   role="AI 应用开发实习生"
-  period="2026.08 — 现在"
+  period="2026.08 — 2026.11"
   summary="在公司级大模型接入平台做凭据安全，顺便摸索怎么让 Agent 真正帮上忙。"
   tags={["Go", "LLM Gateway", "凭据安全", "Agent", "工程效能"]}
 >
 
 - **模型账号凭据加密**：负责把厂商凭据从明文迁到密文。只在保存和读取两头动手，按区域、按 Product 灰度；迁移期用「双读比对」确认密文和明文是同一份东西，再分批删掉明文。上线后它真的拦下过几次配置被改错的情况，线上没有用到错误的凭据。
 - **流量分析**：参与意图识别链路的改造；写了一个把原始调用记录还原成会话的小工具，用来看业务到底在拿模型做什么。（什么赛博监工。。。）还原之后才发现，看着像用户输入的内容有六成多其实是内部评审 Agent 发的。
-- **AI 辅助开发**：代码大多交给 Agent 写，我负责定约束和验收。~~拿了个内部的「AI 提效达人」勋章。~~
-- **让 Agent 接得住的工作区**：把十余个仓库和业务知识整理成 Agent 读得懂的工作区，开工规则、术语、任务卡和 ADR 各有固定位置；又用 Fumadocs 搭了文档站，方便自己看
+- **AI 辅助开发与工作区建设**：代码大多交给 Agent 写，我负责定约束和验收；把十余个仓库与业务知识整理成 Agent 读得懂的工作区，开工规则、术语、任务卡和 ADR 各有固定位置，并用 Fumadocs 搭了文档站方便自己看。~~拿了个内部的「AI 提效达人」勋章。~~
 
 </ResumeEntry>
 
@@ -87,25 +86,25 @@ facts:
 
 - 旧版自己用了一阵子，由于旧的项目建模撑不住需求，决定重写底层模型。
 - 重写按文档先行：先定模型和 ADR，再交给 Agent 实现，我负责判断和验收。配了一套验证工具，按变更范围分层回归，拦截重复度和复杂度退化。
-- 两轮重写之后，11 月又从需求重新开始了第三代：这次先把需求写成一张有依据的依赖图，再谈建模。所以现在仓库里只有需求文档。
+- 两轮重写之后，11 月又从需求重新开始了第三代：先把需求写成有依据的依赖图再落地，目前已实现 macOS / Windows 双端采集、状态窗口与设备间观测库同步。
 
 [源码](https://github.com/shenxianovo/Orisumi) · [文档](https://docs.orisumi.dev)
 
 </ResumeEntry>
 
 <ResumeEntry
-  title="个人基础设施"
-  role="部署、认证与可观测"
-  period="2024.06 — 现在"
-  summary="3 台小鸡搭的简陋基建。"
-  tags={["Docker Compose", "GitHub Actions", "Prometheus", "Grafana"]}
+  title="Catnet"
+  role="个人基础设施与运维"
+  period="2026.11 — 现在"
+  summary="用声明式配置管起来的个人 Tailnet 基础设施，连起 7 台云节点和家里的设备。"
+  tags={["Tailscale", "Caddy", "Prometheus", "Grafana", "Casdoor", "Python"]}
 >
 
-- 十余个服务跑在 3 台低配 Linux 服务器上，全部 Docker 化，GitHub Actions 自动构建和发布。
-- Prometheus、Grafana 和 Uptime Kuma 做指标、探活与告警（*虽然只有一个人用，但弄个看板还是很好玩吧……*）。
-- 自建认证服务，给其他项目提供 OAuth2、Refresh Token 轮换和 API Key 兑换。
+- **声明式渲染与部署**：用 `catnet.json` 统一定义节点与服务清单，按角色层（基础、边缘入口、出口节点等）和节点层渲染配置，经 SSH 对比校验后下发，并用 Tailscale API 管理网络策略与节点状态。
+- **多边缘回源与统一认证**：多地域 Caddy 边缘节点经 Tailnet 将公网流量回源到云端源站和家里无公网入站的 Mac mini；自建 Casdoor 为自写应用和内部服务提供统一 SSO。
+- **可观测与工作站配置**：Prometheus、Blackbox、Grafana 与 Uptime Kuma 覆盖全节点指标采集、探活、代码生成的看板与告警；本机多 Agent 全局约定和运维 CLI 也收口在同一仓库管理。
 
-[服务状态](https://status.pwq.cat/status/public) · [服务器监控](https://monitor.pwq.cat/)
+[服务门户](https://pwq.cat) · [服务状态](https://status.pwq.cat) · [服务器监控（需登录）](https://monitor.pwq.cat/)
 
 </ResumeEntry>
 
@@ -148,7 +147,6 @@ facts:
 
 </ResumeEntry>
 
-- **语言：** 普通话母语、英语 CET-6（602）、日语 JLPT N2
 - **也喜欢：** 看番、VRChat、羽毛球，以及唱 J-POP、Vocaloid 和动漫歌
 
 </ResumeSection>

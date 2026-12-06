@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import type { Project } from "#site/content"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { projectsPage } from "@/data/site"
+import { cn } from "@/lib/utils"
 import { ProjectCard } from "./project-card"
 
 const ALL = projectsPage.all
@@ -34,7 +35,12 @@ export function ProjectGrid({ projects, types }: { projects: Project[]; types: s
         ))}
       </ToggleGroup>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={cn(
+          "mt-8 grid gap-6 sm:grid-cols-2",
+          projects.length >= 3 ? "lg:grid-cols-3" : "max-w-4xl",
+        )}
+      >
         {visible.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

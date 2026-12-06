@@ -1,6 +1,6 @@
 # shenxianovo
 
-> 个人网站 home.pwq.cat —— 武汉大学人工智能专业本科生，目前在上海实习。
+> 个人网站 home.pwq.cat —— 武汉大学人工智能专业本科生，目前在武汉准备毕业设计与求职。
 
 ## 页面
 
@@ -8,7 +8,7 @@
 - [About](https://home.pwq.cat/about): 个人近况、兴趣入口与联系方式。
 - [Resume](https://home.pwq.cat/about/resume): 在线简历（教育、实习、个人项目与其他经历）。
 - [Playlist](https://home.pwq.cat/about/playlist): KTV 歌单与按个人音域计算的降调方案。
-- [Projects](https://home.pwq.cat/projects): 个人项目列表（Orisumi、WHUDAYS、AuthService、Homepage）。
+- [Projects](https://home.pwq.cat/projects): 个人项目列表（Homepage、Orisumi）。
 
 ## 外部链接
 

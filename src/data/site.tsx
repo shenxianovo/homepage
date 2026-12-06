@@ -11,8 +11,6 @@ export const site = {
   blogUrl: "https://blog.shenxianovo.com",
   avatar: "/images/profile.jpg",
   greeting: "你好，我是",
-  taglineCn: "把想法做成",
-  taglineCnRest: "能用的东西。",
   description: "欢迎光临小站～随便看看，这里什么都有一点 Orz",
   projectsLabel: "我的项目",
   contactLabel: "认识一下",
@@ -24,7 +22,7 @@ export const site = {
     alt: "背景图",
   },
   info: [
-    { label: "近况", icon: null, value: <>实习ing，找工作ing</> },
+    { label: "近况", icon: null, value: <>找工作ing</> },
     {
       label: "学校",
       icon: BookOpen,
@@ -34,7 +32,7 @@ export const site = {
         </>
       ),
     },
-    { label: "坐标", icon: MapPin, value: <>上海</> },
+    { label: "坐标", icon: MapPin, value: <>武汉</> },
   ] satisfies { label: string; icon: LucideIcon | null; value: ReactNode }[],
 } as const
 
@@ -133,11 +131,9 @@ export const resumePage = {
     { ...email, text: "shenxianovo@outlook.com" },
     { ...github, text: "github.com/shenxianovo" },
   ],
-  print: "导出 PDF",
   tocLabel: "简历目录",
   modesLabel: "显示详略",
   modes: { brief: "摘要", full: "完整" },
-  modeHint: "摘要：每段经历只留一句话和标签",
 }
 
 // Future: a "Currently into" list for anime lives at /about/anime one day —
