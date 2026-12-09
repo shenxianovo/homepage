@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
   if (!project) return {}
   const image = project.cover ?? project.icon
   return pageMetadata({
-    title: project.title,
+    title: project.metaTitle ?? project.title,
     description: project.description,
     path: `/projects/${project.slug}`,
     image: image ? { ...image, alt: project.title } : undefined,

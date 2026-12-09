@@ -1,5 +1,6 @@
 ---
 title: OrchardScreen
+metaTitle: OrchardScreen — Windows 直连 macOS 高性能屏幕共享
 description: 在 Windows 上直连 macOS 自带的屏幕共享。Mac 端什么都不用装，支持 HEVC 4:4:4、系统音频、随窗口自适应的 Retina 虚拟屏和双向剪贴板。
 icon: ./orchardscreen-icon.png
 types:
@@ -13,7 +14,21 @@ github: https://github.com/shenxianovo/OrchardScreen
 order: 3
 ---
 
-{/* TODO 运行截图：图片放在本目录，例如 ![连接到 Mac 的窗口](./orchardscreen-viewer.png) */}
+<div lang="en">
+  OrchardScreen is an open-source Windows client for macOS Screen Sharing.
+  Connect to a Mac over your local network or Tailscale, even if it has no monitor attached.
+  On Apple silicon Macs running macOS 14 or later, High Performance mode streams video and
+  system audio and gives you a Retina display that resizes with the Windows app.
+  See the [English setup guide](https://github.com/shenxianovo/OrchardScreen#download).
+</div>
+
+## 怎么连
+
+1. 在 Mac 上打开「系统设置 → 通用 → 共享」，开启「屏幕共享」，确认自己的账号有访问权限。
+2. 在 Windows 上去 [Releases](https://github.com/shenxianovo/OrchardScreen/releases) 下载文件名以 `-win-x64.zip` 结尾的压缩包，解压后直接运行 `OrchardScreen.exe`。需要 64 位的 Windows 10（2004 或更新版本）或 Windows 11。
+3. 填 Mac 的 IP 地址、`.local` 主机名或 Tailscale 名称，用平时登录 Mac 的用户名和密码连接。
+
+要是能连上但一直走普通 VNC，可以先看看网络能不能直通 TCP 5900 和 UDP 5900–5901。只转发 TCP 的话，高性能模式用不了。
 
 ## 为什么写
 
@@ -34,7 +49,7 @@ macOS 的屏幕共享本身兼容 VNC，能连上是能连上，但手感差挺�
 - 文字和图片支持双向剪贴板，文件或文件夹拖进画面就能直接复制到 Mac 上放下的位置。
 - 支持原生双轴平滑滚动，`Command` / `Option` 的映射可以按物理位置或键帽切换。
 
-旧设备或旧系统连不上高性能模式时，会自动回退到标准 VNC。具体使用步骤、环境要求和快捷键都在 [README](https://github.com/shenxianovo/OrchardScreen/blob/main/README.zh-CN.md) 里，Windows 版打包成了约 29 MB 的绿色 ZIP，去 [Releases](https://github.com/shenxianovo/OrchardScreen/releases) 下回来解压就能跑。
+旧设备或旧系统连不上高性能模式时，会自动回退到标准 VNC。全屏、释放键盘和修饰键映射的用法见 [中文 README](https://github.com/shenxianovo/OrchardScreen/blob/main/README.zh-CN.md#使用说明)。
 
 ## 怎么做的
 

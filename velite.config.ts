@@ -10,6 +10,8 @@ const projects = defineCollection({
   schema: s
     .object({
       title: s.string().max(120),
+      // Keep the project name short on cards and in the article heading.
+      metaTitle: s.string().max(120).optional(),
       path: s.path(),
       description: s.string().max(280),
       types: s.array(s.string()).default([]),

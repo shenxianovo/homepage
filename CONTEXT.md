@@ -61,6 +61,7 @@ _Avoid_: 卡片、时间线节点
 
 - **分享卡片** — Next 对子页面的 `openGraph` / `twitter` 是整体替换而不是合并，所以每页都经
   `pageMetadata()` 设自己的 canonical、og 和 twitter；项目文章用 cover（没有就用 icon）作分享图。
+  项目可用 `metaTitle` 补充搜索和分享标题，卡片、文章主标题和结构化数据仍用 `title`。
 - **路由清单** — sitemap 由首页、`sitePages` 和项目文章组成，`pnpm check:static` 要求它和
   `out/` 里导出的页面一一对应。`/llms.txt` 从同一份数据生成，不手写。
 - **结构化数据** — 全站一份 Person / WebSite / Blog（`SiteJsonLd`）；About、Resume 标
