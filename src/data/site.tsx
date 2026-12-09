@@ -28,15 +28,6 @@ export const site = {
   },
   info: [
     { label: "近况", icon: null, value: <>找工作ing</> },
-    {
-      label: "学校",
-      icon: BookOpen,
-      value: (
-        <>
-          武汉大学 <s>罕见！</s> ｜ 人工智能
-        </>
-      ),
-    },
     { label: "坐标", icon: MapPin, value: <>武汉</> },
   ] satisfies { label: string; icon: LucideIcon | null; value: ReactNode }[],
 } as const

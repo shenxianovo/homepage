@@ -46,7 +46,7 @@ export function Hero() {
       <div className="relative z-10 mx-6 mt-8 sm:mx-10 md:w-[46%]">
         <dl className="flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-border border-t pt-5 lg:max-w-md">
           {site.info.map((item) => (
-            <div key={item.label} className="flex items-center gap-3 first:w-full">
+            <div key={item.label} className="flex items-center gap-3">
               <span className="flex w-4 shrink-0 justify-center text-primary">
                 {item.icon ? (
                   <item.icon className="size-4" />
