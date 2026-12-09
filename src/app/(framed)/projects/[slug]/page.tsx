@@ -1,11 +1,12 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
-import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { GithubIcon } from "@/components/brand-icons"
+import { JsonLd, projectJsonLd } from "@/components/json-ld"
 import { PageHeading } from "@/components/layout/page-heading"
 import { projectsPage } from "@/data/site"
+import { pageMetadata } from "@/lib/metadata"
 import { getProjectArticle, getProjectArticles } from "@/lib/projects"
 import { ProjectArticle } from "./_components/project-article"
 
@@ -17,14 +18,17 @@ export function generateStaticParams() {
   return getProjectArticles().map((project) => ({ slug: project.slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const project = getProjectArticle((await params).slug)
   if (!project) return {}
-  return {
+  const image = project.cover ?? project.icon
+  return pageMetadata({
     title: project.title,
     description: project.description,
-    alternates: { canonical: `/projects/${project.slug}` },
-  }
+    path: `/projects/${project.slug}`,
+    image: image ? { ...image, alt: project.title } : undefined,
+    type: "article",
+  })
 }
 
 const linkClass =
@@ -37,6 +41,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="mx-auto w-full max-w-3xl">
+      <JsonLd data={projectJsonLd(project)} />
       <Link
         href="/projects"
         className="inline-flex items-center gap-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"

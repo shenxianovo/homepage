@@ -1,12 +1,13 @@
 import { PageHeading } from "@/components/layout/page-heading"
+import { pageMetadata } from "@/lib/metadata"
 import { getProjects, getProjectTypes } from "@/lib/projects"
 import { ProjectGrid } from "./_components/project-grid"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
-  alternates: { canonical: "/projects" },
+  path: "/projects",
   description: "做过的一些小玩意～",
-}
+})
 
 export default function ProjectsPage() {
   const projects = getProjects()

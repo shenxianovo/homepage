@@ -57,6 +57,16 @@ _Avoid_: 卡片、时间线节点
 - **cover 图** — 源图放 `content/projects/` 与 MDX 同目录，相对路径引用；
   `public/static/` 是生成物（gitignored，每次构建清空），永不手动提交。
 
+## SEO / GEO
+
+- **分享卡片** — Next 对子页面的 `openGraph` / `twitter` 是整体替换而不是合并，所以每页都经
+  `pageMetadata()` 设自己的 canonical、og 和 twitter；项目文章用 cover（没有就用 icon）作分享图。
+- **路由清单** — sitemap 由首页、`sitePages` 和项目文章组成，`pnpm check:static` 要求它和
+  `out/` 里导出的页面一一对应。`/llms.txt` 从同一份数据生成，不手写。
+- **结构化数据** — 全站一份 Person / WebSite / Blog（`SiteJsonLd`）；About、Resume 标
+  `ProfilePage`，项目文章标 `SoftwareSourceCode`，都用 `@id` 指回同一个 Person。
+  Person 的简介 `site.bio` 跟 GitHub profile README 保持一致。
+
 ## Styling
 
 - **字体** — 英文正文 Inter、英文标题 Sora，中文统一 Noto Sans SC。

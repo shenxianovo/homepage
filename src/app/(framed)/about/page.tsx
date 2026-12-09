@@ -1,14 +1,16 @@
 import { FileText, ListMusic } from "lucide-react"
+import { JsonLd, profilePageJsonLd } from "@/components/json-ld"
 import { PageHeading } from "@/components/layout/page-heading"
 import { SocialLinks } from "@/components/layout/social-links"
 import { SmartLink } from "@/components/smart-link"
 import { site } from "@/data/site"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About",
-  alternates: { canonical: "/about" },
+  path: "/about",
   description: "一点关于 shenxianovo：学生、开发者、二次元爱好者。",
-}
+})
 
 // Portal cards into the "another side of me" pages. Anime joins later.
 const interests = [
@@ -29,6 +31,7 @@ const interests = [
 export default function AboutPage() {
   return (
     <div className="flex flex-col gap-12">
+      <JsonLd data={profilePageJsonLd("/about")} />
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <section className="flex flex-col gap-6">
           <PageHeading title="About" />

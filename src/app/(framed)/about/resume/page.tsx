@@ -1,6 +1,8 @@
+import { JsonLd, profilePageJsonLd } from "@/components/json-ld"
 import { PageHeading } from "@/components/layout/page-heading"
 import { SmartLink } from "@/components/smart-link"
 import { resumePage } from "@/data/site"
+import { pageMetadata } from "@/lib/metadata"
 import { getResume } from "@/lib/resume"
 import { cn } from "@/lib/utils"
 import { ResumeContent } from "./_components/resume-content"
@@ -8,11 +10,11 @@ import { ModeToggle, ResumeModes, ResumeToc } from "./_components/resume-control
 
 const resume = getResume()
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: resume.title,
-  alternates: { canonical: "/about/resume" },
-  description: resume.description,
-}
+  path: "/about/resume",
+  description: resume.metaDescription,
+})
 
 const actionClass =
   "flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 font-medium text-sm transition-colors hover:border-primary hover:text-primary-dark dark:hover:text-primary"
@@ -22,6 +24,7 @@ export default function ResumePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 lg:gap-12">
+      <JsonLd data={profilePageJsonLd("/about/resume")} />
       <header>
         <PageHeading title={resume.title} />
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground leading-relaxed">

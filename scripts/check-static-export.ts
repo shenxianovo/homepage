@@ -2,24 +2,40 @@ import assert from "node:assert/strict"
 import { access, readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 
+// The sitemap is the route list: every exported page must be in it, and nothing else.
+const site = "https://home.pwq.cat"
+const sitemap = await readFile("out/sitemap.xml", "utf8")
+const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (match) => match[1].replace(site, "") || "/",
+)
+const exported = (await readdir("out", { recursive: true }))
+  .filter((file) => file.endsWith(".html") && !["404.html", "_not-found.html"].includes(file))
+  .map((file) => (file === "index.html" ? "/" : `/${file.replace(/\.html$/, "")}`))
+assert.deepEqual([...routes].sort(), exported.sort(), "The sitemap lists every exported page")
+
 const projects: { slug: string; draft: boolean; hasArticle: boolean }[] = JSON.parse(
   await readFile(".velite/projects.json", "utf8"),
 )
-const articles = projects.filter((project) => !project.draft && project.hasArticle)
-const routes = [
-  "/",
-  "/about",
-  "/about/playlist",
-  "/about/resume",
-  "/projects",
-  ...articles.map((project) => `/projects/${project.slug}`),
-]
+const llms = await readFile("out/llms.txt", "utf8")
+for (const project of projects.filter((p) => !p.draft && p.hasArticle)) {
+  assert.ok(llms.includes(`${site}/projects/${project.slug})`), `llms.txt links ${project.slug}`)
+}
+
 const resources = new Set<string>()
 for (const route of routes) {
   const filename = route === "/" ? "index.html" : `${route.slice(1)}.html`
   const html = await readFile(path.join("out", filename), "utf8")
   assert.ok(html.includes("<main"), `${route}: exported page contains its content`)
   assert.ok(!html.includes("/_next/image?"), `${route}: no runtime image optimizer`)
+  // Next replaces a parent's openGraph instead of merging it, so a page without its own
+  // share card silently advertises the home page.
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  assert.equal(canonical, route === "/" ? site : `${site}${route}`, `${route}: canonical`)
+  assert.equal(
+    html.match(/<meta property="og:url" content="([^"]+)"/)?.[1],
+    canonical,
+    `${route}: og:url`,
+  )
 
   // Exercise the URLs Next actually emitted, including responsive candidates.
   for (const match of html.matchAll(
@@ -40,7 +56,7 @@ assert.ok(
   "Pages use optimized images",
 )
 for (const resource of resources) await access(path.join("out", resource))
-for (const file of ["404.html", "robots.txt", "sitemap.xml", "manifest.webmanifest", ".nojekyll"]) {
+for (const file of ["404.html", "robots.txt", "llms.txt", "manifest.webmanifest", ".nojekyll"]) {
   await access(path.join("out", file))
 }
 

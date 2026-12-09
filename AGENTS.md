@@ -32,6 +32,7 @@ Next.js 16 (App Router, Turbopack, static export) · React 19 · TypeScript · T
 - **页面专属组件** → `app/(framed)/<page>/_components/`（就地放）；跨页共享 → `src/components/`
 - **加项目** → `content/projects/<slug>.mdx`（frontmatter 见 `velite.config.ts` schema；cover / icon 源图与 MDX 同目录；正文即 `/projects/<slug>` 文章，正文为空则卡片不链接）；**加歌** → `content/songs.yaml`（字段说明见文件头注释）
 - **改简历** → `content/resume.mdx`；`ResumeSection` / `ResumeEntry` 只表达内容层级，展示组件在 Resume 页面目录内
+- **新页面 / SEO** → metadata 用 `lib/metadata.ts` 的 `pageMetadata()`（每页自带 canonical 和分享卡片）；非文章页加进 `site.tsx` 的 `sitePages`，sitemap 和 `/llms.txt`（`app/llms.txt/route.ts` 生成）都从它和项目数据来
 - **内容查询** → 走 `lib/projects.ts` / `lib/songs.ts`，不在页面里重写 filter/sort
 - Path alias `@/*` → `src/*`；Velite 输出 → `#site/content`
 - `temp/` 和 `public/static/`（Velite 生成物）均 gitignored，永不提交

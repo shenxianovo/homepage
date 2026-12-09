@@ -1,15 +1,16 @@
 import { PageHeading } from "@/components/layout/page-heading"
 import { myVocalRange, playlist } from "@/data/site"
+import { pageMetadata } from "@/lib/metadata"
 import { getSongs } from "@/lib/songs"
 import { cn } from "@/lib/utils"
 import { rangeSwatch } from "./_components/range-bar"
 import { SongList } from "./_components/song-list"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: playlist.title,
-  alternates: { canonical: "/about/playlist" },
+  path: "/about/playlist",
   description: playlist.metaDescription,
-}
+})
 
 const legend = [
   { label: playlist.legend.mine, swatch: rangeSwatch.mine },

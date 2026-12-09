@@ -12,6 +12,9 @@ export const site = {
   avatar: "/images/profile.jpg",
   greeting: "你好，我是",
   description: "欢迎光临小站～随便看看，这里什么都有一点 Orz",
+  // Who I am, for structured data and llms.txt; kept in step with the GitHub profile README.
+  bio: "武汉大学人工智能专业本科生，2027 年 6 月毕业，毕业后直接工作。实习过字节跳动、哔哩哔哩和网易云音乐。",
+  meUrl: "https://github.com/shenxianovo/me",
   projectsLabel: "我的项目",
   contactLabel: "认识一下",
   homeLabel: "首页",
@@ -19,6 +22,8 @@ export const site = {
   themeLabel: "切换主题",
   hero: {
     image: "/images/hero-mascot.png",
+    width: 1536,
+    height: 1024,
     alt: "背景图",
   },
   info: [
@@ -119,6 +124,22 @@ export const playlist = {
       `点歌机${key > 0 ? "升" : "降"} ${Math.abs(key)} key，${octaveDown ? "自己低八度唱" : "按原八度唱"}`,
   },
 }
+
+// Pages besides home and project articles; the sitemap and llms.txt list them in this order.
+export const sitePages = [
+  { title: "About", href: "/about", description: "近况、兴趣入口与联系方式。" },
+  {
+    title: "Resume",
+    href: "/about/resume",
+    description: "在线简历：教育、实习、个人项目与其他经历。",
+  },
+  {
+    title: "Playlist",
+    href: "/about/playlist",
+    description: "KTV 歌单，以及按我的音域算出的降调方案。",
+  },
+  { title: "Projects", href: "/projects", description: "个人项目列表，每个项目有一篇介绍文章。" },
+]
 
 export const projectsPage = {
   all: "全部",

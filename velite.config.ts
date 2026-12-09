@@ -73,6 +73,8 @@ const resumes = defineCollection({
     .object({
       title: s.string().max(120),
       description: s.string().max(280),
+      // For search results and share cards; the page shows `description`.
+      metaDescription: s.string().max(160),
       // Quick facts shown above the sections.
       facts: s.array(s.object({ label: s.string(), value: s.string() })).default([]),
       raw: s.raw(),

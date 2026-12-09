@@ -1,38 +1,16 @@
 import type { Metadata } from "next"
 import { GoogleAnalytics } from "@/components/google-analytics"
-import { JsonLd } from "@/components/json-ld"
+import { SiteJsonLd } from "@/components/json-ld"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/data/site"
+import { siteTitle } from "@/lib/metadata"
 import "./globals.css"
 
-const ogImage = {
-  url: site.hero.image,
-  width: 1536,
-  height: 1024,
-  alt: site.hero.alt,
-}
-
+// Pages set their own canonical and share card through pageMetadata().
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.description}`,
-    template: `%s | ${site.name}`,
-  },
+  title: { default: siteTitle, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: {
-    type: "website",
-    url: site.url,
-    siteName: site.name,
-    title: `${site.name} — ${site.description}`,
-    description: site.description,
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.description}`,
-    description: site.description,
-    images: [ogImage],
-  },
 }
 
 export default function RootLayout({
@@ -43,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <JsonLd />
+        <SiteJsonLd />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
