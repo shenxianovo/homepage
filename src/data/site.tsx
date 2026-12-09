@@ -123,6 +123,9 @@ export const playlist = {
 export const projectsPage = {
   all: "全部",
   filtersLabel: "按类型筛选",
+  back: "全部项目",
+  source: "源码",
+  live: "访问",
 }
 
 export const resumePage = {

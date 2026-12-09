@@ -2,7 +2,18 @@ import assert from "node:assert/strict"
 import { access, readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 
-const routes = ["/", "/about", "/about/playlist", "/about/resume", "/projects"]
+const projects: { slug: string; draft: boolean; hasArticle: boolean }[] = JSON.parse(
+  await readFile(".velite/projects.json", "utf8"),
+)
+const articles = projects.filter((project) => !project.draft && project.hasArticle)
+const routes = [
+  "/",
+  "/about",
+  "/about/playlist",
+  "/about/resume",
+  "/projects",
+  ...articles.map((project) => `/projects/${project.slug}`),
+]
 const resources = new Set<string>()
 for (const route of routes) {
   const filename = route === "/" ? "index.html" : `${route.slice(1)}.html`

@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react"
-import { Fragment, jsx, jsxs } from "react/jsx-runtime"
+import { compileMdx } from "@/lib/mdx"
 
 type ResumeSectionProps = {
   id: string
@@ -71,17 +71,8 @@ function ResumeEntry({ title, role, period, summary, tags = [], children }: Resu
   )
 }
 
-type MdxModule = {
-  default: ComponentType<{ components?: Record<string, ComponentType<never>> }>
-}
-
-function compileMdx(code: string) {
-  // The code is generated at build time from the repository-owned resume.mdx.
-  return new Function(code)({ Fragment, jsx, jsxs }) as MdxModule
-}
-
 export function ResumeContent({ code }: { code: string }) {
-  const Content = compileMdx(code).default
+  const Content = compileMdx(code)
 
   return (
     <Content

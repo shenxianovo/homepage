@@ -10,7 +10,7 @@ home.pwq.cat 个人网站 —— Next.js App Router（Home / About / Projects + 
 
 | 命令 | 作用 |
 |---|---|
-| `pnpm dev` | Dev server + Velite watcher（concurrently 同跑） |
+| `pnpm dev` | 先构建一次内容，再起 dev server；Velite 在 Next 进程里监听 `content/`（见 `next.config.ts`） |
 | `pnpm build` | `velite build` + `next build` —— 验证编译用 |
 | `pnpm lint` | Biome 检查（只读） |
 | `pnpm lint:fix` | Biome 检查 + 自动修复（会排序 Tailwind class 和 import） |
@@ -30,7 +30,7 @@ Next.js 16 (App Router, Turbopack, static export) · React 19 · TypeScript · T
 - **文案 / 导航 / socials** → `src/data/site.tsx`，不写在组件里
 - **颜色** → 只改 `src/styles/tokens.css`，组件里不硬编码（hero-feather 旋钮说明在 `base.css` 内联注释）
 - **页面专属组件** → `app/(framed)/<page>/_components/`（就地放）；跨页共享 → `src/components/`
-- **加项目** → `content/projects/<slug>.mdx`（frontmatter 见 `velite.config.ts` schema；cover 源图与 MDX 同目录）；**加歌** → `content/songs.yaml`（字段说明见文件头注释）
+- **加项目** → `content/projects/<slug>.mdx`（frontmatter 见 `velite.config.ts` schema；cover / icon 源图与 MDX 同目录；正文即 `/projects/<slug>` 文章，正文为空则卡片不链接）；**加歌** → `content/songs.yaml`（字段说明见文件头注释）
 - **改简历** → `content/resume.mdx`；`ResumeSection` / `ResumeEntry` 只表达内容层级，展示组件在 Resume 页面目录内
 - **内容查询** → 走 `lib/projects.ts` / `lib/songs.ts`，不在页面里重写 filter/sort
 - Path alias `@/*` → `src/*`；Velite 输出 → `#site/content`

@@ -51,6 +51,9 @@ _Avoid_: 卡片、时间线节点
 - **Velite collection** — MDX/YAML → 类型安全数据。`projects`（MDX，一文件
   一项目）、`songs`（单 YAML 文件）。查询一律走 `lib/projects.ts` /
   `lib/songs.ts`，不在页面里重写 filter/sort。
+- **Project Article（项目文章）** — 项目 MDX 的正文，发布在 `/projects/<slug>`，写命名、
+  发心、截图等。正文为空的项目不生成页面，卡片也不链接（`hasArticle`）。文章排版用
+  `styles/prose.css` 的 `.prose`；正文里的相对路径图片由 Velite 复制、构建时生成多尺寸。
 - **cover 图** — 源图放 `content/projects/` 与 MDX 同目录，相对路径引用；
   `public/static/` 是生成物（gitignored，每次构建清空），永不手动提交。
 
@@ -63,6 +66,7 @@ _Avoid_: 卡片、时间线节点
 - **Token 三层** — `tokens.css`（oklch 原始变量，颜色唯一来源）→
   `theme.css`（映射成 Tailwind utilities）→ `base.css`（重置 + 特效，
   含 hero-feather 遮罩，旋钮说明见文件内注释）。改色只改 tokens.css。
+  `prose.css` 是长文排版，只用 token 映射出的 utilities。
 - **交互组件** — 弹出、切换等交互行为走 UI SDK（`@ui-sdk/react`），外观在
   `src/components/ui/`：toggle 定义站点的两种胶囊样式，`segment`（带边框的轨道内）和
   `chip`（独立药丸）；popover 的进出场用 `data-starting-style` / `data-ending-style`

@@ -13,17 +13,23 @@ const projects = defineCollection({
       path: s.path(),
       description: s.string().max(280),
       types: s.array(s.string()).default([]),
+      // Languages, frameworks and technologies only; not platforms, products or features.
       tags: s.array(s.string()).default([]),
       cover: s.image().optional(),
+      // App icon, shown on the card when there is no cover and above the article title.
+      icon: s.image().optional(),
       live: s.string().url().optional(),
       github: s.string().url().optional(),
       featured: s.boolean().default(false),
       order: s.number().default(0),
       draft: s.boolean().default(false),
+      raw: s.raw(),
+      // The MDX body is the project's article at /projects/<slug>.
+      content: s.mdx(),
     })
-    .transform((data) => {
+    .transform(({ raw, ...data }) => {
       const slug = data.path.replace(/^projects\//, "")
-      return { ...data, slug }
+      return { ...data, slug, hasArticle: raw.trim().length > 0 }
     }),
 })
 

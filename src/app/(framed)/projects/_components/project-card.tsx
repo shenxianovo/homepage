@@ -1,13 +1,14 @@
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import type { Project } from "#site/content"
 import { GithubIcon } from "@/components/brand-icons"
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, description, types, tags, cover, live, github } = project
+  const { slug, title, description, types, tags, cover, icon, live, github, hasArticle } = project
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-glass-border bg-glass shadow-sm backdrop-blur-glass transition-shadow hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-glass-border bg-glass shadow-sm backdrop-blur-glass transition-shadow hover:shadow-md">
       {/* Cover slot — image if provided, otherwise a soft branded placeholder */}
       <div className="relative aspect-[16/10] overflow-hidden bg-primary-soft">
         {cover ? (
@@ -20,7 +21,17 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center bg-hero-glow">
-            <span className="font-display font-semibold text-2xl text-primary/40">{title}</span>
+            {icon ? (
+              <Image
+                src={icon.src}
+                alt=""
+                width={96}
+                height={96}
+                className="size-24 transition-transform duration-300 group-hover:scale-105"
+              />
+            ) : (
+              <span className="font-display font-semibold text-2xl text-primary/40">{title}</span>
+            )}
           </div>
         )}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -37,8 +48,17 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display font-semibold text-lg">{title}</h3>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <h3 className="font-display font-semibold text-lg">
+            {hasArticle ? (
+              // Stretched over the whole card; the source and live buttons sit above it.
+              <Link href={`/projects/${slug}`} className="after:absolute after:inset-0">
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
+          </h3>
+          <div className="relative flex shrink-0 items-center gap-1.5">
             {github ? (
               <a
                 href={github}

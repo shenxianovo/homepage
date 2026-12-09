@@ -32,13 +32,26 @@ const sections = [...resume.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((mat
 assert.ok(sections.length > 0, "The resume renders its sections")
 assert.deepEqual(anchors, sections, "The table of contents lists every resume section in order")
 
-const content: { draft: boolean }[] = JSON.parse(await readFile(".velite/projects.json", "utf8"))
+const content: { slug: string; draft: boolean; hasArticle: boolean }[] = JSON.parse(
+  await readFile(".velite/projects.json", "utf8"),
+)
+const published = content.filter((project) => !project.draft)
 assert.equal(
   (projects.match(/<article\b/g) ?? []).length,
-  content.filter((project) => !project.draft).length,
+  published.length,
   "Projects retain one card per published project",
+)
+// A card links to its article exactly when the project has one.
+const cardLinks = [...projects.matchAll(/href="\/projects\/([^"/]+)"/g)].map((match) => match[1])
+assert.deepEqual(
+  cardLinks.sort(),
+  published
+    .filter((project) => project.hasArticle)
+    .map((project) => project.slug)
+    .sort(),
+  "Project cards link to every article and nothing else",
 )
 
 console.log(
-  "PASS: initial render visibility, custom radius merge, resume anchors and project cards",
+  "PASS: initial render visibility, custom radius merge, resume anchors, project cards and article links",
 )

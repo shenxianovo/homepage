@@ -1,0 +1,45 @@
+---
+title: OrchardScreen
+description: 在 Windows 上直连 macOS 自带的屏幕共享。Mac 端什么都不用装，支持 HEVC 4:4:4、系统音频、随窗口自适应的 Retina 虚拟屏和双向剪贴板。
+icon: ./orchardscreen-icon.png
+types:
+  - Desktop
+tags:
+  - C#
+  - WinUI 3
+  - FFmpeg
+  - Direct3D 11
+github: https://github.com/shenxianovo/OrchardScreen
+order: 3
+---
+
+{/* TODO 运行截图：图片放在本目录，例如 ![连接到 Mac 的窗口](./orchardscreen-viewer.png) */}
+
+## 为什么写
+
+我日常是一台不接显示器的 Mac mini 配一台 Windows 笔记本，平时走局域网，偶尔走 Tailscale。一直想找个顺手的远程方案，但市面上的总差点意思：网易 UU 远程连局域网都要收费，普通 VNC 画质和延迟都不太行，RustDesk 又得两边都装软件（装软件洁癖犯了）。
+
+其实 Windows 和 macOS 都自带不错的远程桌面。Mac 控 Windows 早就有官方的 Windows App，反过来却一直没有。我也不需要 UU 或 RustDesk 那么全的功能，只要能在 Windows 上局域网直连 Mac，界面干净点，有剪贴板、硬件解码和拖文件就够了。于是干脆自己搓了一个 Windows 客户端，直接连 macOS 自带的高性能屏幕共享。
+
+## 命名
+
+想让名字和 Mac、苹果沾点边，直接写 Mac 或 Apple 又不太好，就绕了个弯：苹果长在果园（Orchard）里，连的是屏幕（Screen），合起来就是 OrchardScreen。
+
+## 和直接用 VNC 比
+
+macOS 的屏幕共享本身兼容 VNC，能连上是能连上，但手感差挺多。OrchardScreen 走的是 macOS 14+（Apple Silicon）自带的高性能模式，Mac 上什么都不用装，不接显示器也不用插 HDMI 欺骗器：
+
+- 画面是 HEVC 4:4:4 视频流，NVIDIA 显卡走硬解，其他显卡软解；Mac 虚拟屏分辨率跟着窗口大小变，Windows 缩放 ≥ 150% 时自动给 2× Retina。
+- Mac 的系统音频直接从 Windows 默认设备播出来，不再静音干看。
+- 文字和图片支持双向剪贴板，文件或文件夹拖进画面就能直接复制到 Mac 上放下的位置。
+- 支持原生双轴平滑滚动，`Command` / `Option` 的映射可以按物理位置或键帽切换。
+
+旧设备或旧系统连不上高性能模式时，会自动回退到标准 VNC。具体使用步骤、环境要求和快捷键都在 [README](https://github.com/shenxianovo/OrchardScreen/blob/main/README.zh-CN.md) 里，Windows 版打包成了约 29 MB 的绿色 ZIP，去 [Releases](https://github.com/shenxianovo/OrchardScreen/releases) 下回来解压就能跑。
+
+## 怎么做的
+
+底层协议是标准 RFB（[RFC 6143](https://www.rfc-editor.org/rfc/rfc6143)）加上 Apple 屏幕共享的高性能扩展。登录走 SRP，控制通道 AES-128 加密，音视频走 SRTP/UDP；连不上高性能模式就退回标准 RFB 帧更新。
+
+视频解码内置了一份精简的 FFmpeg，NVIDIA 显卡走 NVDEC 硬解，经 Direct3D 11 渲染；音频用 AAC-ELD 解码后经 WASAPI 播放，设备支持时走低延迟共享模式。界面用 WinUI 3 写，尽量贴近 Windows 原生风格。
+
+项目按 MIT 开源。遇到 bug 欢迎[提 issue](https://github.com/shenxianovo/OrchardScreen/issues)，觉得有用的话点个 Star 就更好啦 pwq

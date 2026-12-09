@@ -1,19 +1,50 @@
 ---
 title: Orisumi
-description: 设备、应用和 AI 助手都会换，但经历不该跟着丢。一份以人为主体、长期保存的个人经历记录。
+description: 把浏览器、Agent 会话和电脑上的活动采集到本地，留给 Agent 理解我，也留给自己翻看。
 cover: ./orisumi.jpg
 types:
-  - Web
   - Desktop
-  - Backend
 tags:
-  - ASP.NET Core
-  - Aspire
-  - PostgreSQL
-  - React
+  - C#
   - Swift
-  - Fumadocs
+  - TypeScript
+  - SQLite
+  - WinUI 3
 live: https://docs.orisumi.dev
 github: https://github.com/shenxianovo/Orisumi
 order: 2
 ---
+
+{/* TODO 命名：为什么叫 Orisumi */}
+
+{/* TODO 运行截图：图片放在本目录，例如 ![菜单栏](./orisumi-menubar.png) */}
+
+## 从记录电脑活动开始
+
+Orisumi 原来叫 Heartbeat。2026 年 2 月写第一版的时候想法很简单，就想记下自己每天在电脑上干了什么——一个 .NET 控制台程序盯着 Windows 前台窗口，把每个应用用了多久传给 ASP.NET Core 服务端，再配个 Vue 页面看。
+
+做着做着越加越多：浏览器扩展、VRChat 采集、桌面 GUI、PostgreSQL，想回答的问题也变成了「x 年前的今天我在干嘛」。现在索性把目标定成了把我整个人数字化，本科毕业设计也打算拿它来做。
+
+## 几次推倒重写
+
+做到后来，旧架构越来越撑不住，我对这个领域的理解也变了。最早的 Heartbeat 基本只围着一台设备的活动建表；后来我想记的是关于我自己、所有能观测到的信息，数据模型就得推翻重想——从设备活动换成更通用的实体（Entity）、观测者（Observer）和观测（Observation）。
+
+所以中间推倒重写了好几轮：9 月[从头写了一遍](https://github.com/shenxianovo/Orisumi/commit/7740264275bc696c6655acd9a3fb48613de84292)，10 月[为新的 Observation 模型清理掉旧实现](https://github.com/shenxianovo/Orisumi/commit/e1f835adca39d8e0605e3aa3f35137a52a5f2afe)并改名 Orisumi；11 月又清空工作区再写了一遍，改成每个来源一个本地采集器、各自写本地 SQLite；到了 6.0.0，存储换成按月分段的 SQLite。
+
+推掉的旧版本其实已经在跑了，9 月统计过一次，含测试整个代码库有十万行级别。要是没有 Claude Code 和 Codex，我很难想象自己愿意、也有精力把一个正在用的系统全删了重来——做什么还是我自己定，AI 把实现和重构的成本压低了很多，才扛得住这么折腾。
+
+## 为什么做
+
+最直接的原因还是好玩，想做点自己的东西；再往远一点说，是想让以后的 AI 更懂我。
+
+我相信以后的模型会比现在强得多，但它不会天生知道我是什么样的人、经历过什么、在意什么。与其等以后的模型「自动认识我」，不如现在就自己攒记录。我想要的 Agent，能从一直积累的观测里看懂我现在的处境，甚至知道我下一步想干什么，不用每次都重新解释背景——该提醒的时候提醒，该给建议的时候给建议，但决定还是我来做。
+
+## 现在是什么样
+
+现在每个来源由独立的本地采集器决定记哪些事实，写进本地 SQLite，多台设备之间点对点同步，不经过服务器：
+
+- macOS、Windows：前台应用和窗口、输入和离开、屏幕、音频和摄像头。
+- Chrome：访问记录、标签和窗口、下载和书签。
+- Claude Code、Codex、Antigravity：Agent 会话。
+
+平时用 `orisumi day` 把一天的记录整理出来，方便给 Agent 查，也方便自己翻。Mac 上各采集器作为 LaunchAgent 常驻，菜单栏里有个吉祥物图标看采集状态；Windows 上是托盘加一个 WinUI 3 窗口。更细的设计和每个来源具体记了什么，都写在[文档站](https://docs.orisumi.dev)里。

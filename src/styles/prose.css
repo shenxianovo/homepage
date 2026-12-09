@@ -1,0 +1,101 @@
+/* ============================================================
+   Prose — long-form MDX articles (project pages)
+   Element styles for what Markdown emits; colors come from tokens.
+   ============================================================ */
+
+@layer components {
+  .prose {
+    @apply text-foreground/85 leading-relaxed;
+
+    & > * + * {
+      @apply mt-5;
+    }
+
+    & h2 {
+      @apply mt-14 scroll-mt-8 font-bold text-2xl text-foreground tracking-tight;
+    }
+
+    & h3 {
+      @apply mt-10 scroll-mt-8 font-semibold text-foreground text-lg;
+    }
+
+    /* rehype-autolink-headings wraps heading text in a link to itself. */
+    & :is(h2, h3) > a {
+      @apply text-inherit no-underline;
+    }
+
+    & :is(h2, h3) + * {
+      @apply mt-3;
+    }
+
+    & :is(p, li, td, blockquote) a {
+      @apply font-medium text-primary-dark underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary dark:text-primary;
+    }
+
+    & strong {
+      @apply font-semibold text-foreground;
+    }
+
+    & :is(ul, ol) {
+      @apply space-y-1.5 pl-5;
+    }
+
+    & ul {
+      @apply list-disc;
+    }
+
+    & ol {
+      @apply list-decimal;
+    }
+
+    & li {
+      @apply pl-1 marker:text-primary;
+    }
+
+    & blockquote {
+      @apply border-primary/50 border-l-2 pl-4 text-muted-foreground;
+    }
+
+    & :not(pre) > code {
+      @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+    }
+
+    & pre {
+      @apply overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-sm leading-relaxed;
+    }
+
+    /* rehype-pretty-code emits both themes as CSS variables on each token. */
+    & pre span {
+      color: var(--shiki-light);
+    }
+
+    .dark & pre span {
+      color: var(--shiki-dark);
+    }
+
+    & img {
+      @apply rounded-lg border border-border;
+    }
+
+    & table {
+      @apply block w-full overflow-x-auto text-sm;
+    }
+
+    & th {
+      @apply border-border border-b px-3 py-2 text-left font-semibold text-foreground;
+    }
+
+    & td {
+      @apply border-border border-b px-3 py-2 align-top;
+    }
+
+    /* Row labels stay on one line; the other columns wrap on phones. */
+    & :is(th, td):first-child {
+      @apply whitespace-nowrap pl-0;
+    }
+
+    & hr {
+      @apply my-10 border-border;
+    }
+  }
+}

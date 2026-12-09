@@ -19,3 +19,12 @@ export function getProjectTypes() {
   }
   return [...seen]
 }
+
+/** Projects whose MDX has a body, each published as an article at /projects/<slug>. */
+export function getProjectArticles() {
+  return getProjects().filter((p) => p.hasArticle)
+}
+
+export function getProjectArticle(slug: string) {
+  return getProjectArticles().find((p) => p.slug === slug)
+}
