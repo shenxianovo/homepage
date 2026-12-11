@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const linkClass =
-  "flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 font-medium text-sm transition-colors hover:border-primary hover:text-primary-dark dark:hover:text-primary"
+  "press flex h-10 items-center gap-2 rounded-[12px] bg-surface-container-high px-4 font-medium text-sm transition-[border-radius] duration-500 ease-spring hover:rounded-[20px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
 
 export default async function ProjectPage({ params }: Props) {
   const project = getProjectArticle((await params).slug)
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
       <JsonLd data={projectJsonLd(project)} />
       <Link
         href="/projects"
-        className="inline-flex items-center gap-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
+        className="press -ml-3 inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-muted-foreground text-sm transition-colors hover:text-foreground"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
         {projectsPage.back}
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
             {[...types, ...tags].map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-muted px-2.5 py-1 font-medium text-muted-foreground text-xs"
+                className="rounded-[8px] bg-surface-container px-2.5 py-1 font-medium text-muted-foreground text-xs"
               >
                 {tag}
               </li>
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
           width={cover.width}
           height={cover.height}
           sizes="(max-width: 768px) 100vw, 768px"
-          className="mt-10 h-auto w-full rounded-lg border border-border"
+          className="mt-10 h-auto w-full rounded-panel"
           priority
         />
       ) : null}

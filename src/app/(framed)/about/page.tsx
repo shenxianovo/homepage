@@ -1,10 +1,12 @@
-import { FileText, ListMusic } from "lucide-react"
+import { ArrowRight, FileText, ListMusic } from "lucide-react"
+import type { CSSProperties } from "react"
 import { JsonLd, profilePageJsonLd } from "@/components/json-ld"
 import { PageHeading } from "@/components/layout/page-heading"
 import { SocialLinks } from "@/components/layout/social-links"
 import { SmartLink } from "@/components/smart-link"
 import { site } from "@/data/site"
 import { pageMetadata } from "@/lib/metadata"
+import { cn } from "@/lib/utils"
 
 export const metadata = pageMetadata({
   title: "About",
@@ -19,12 +21,14 @@ const interests = [
     description: "我的歌单",
     href: "/about/playlist",
     icon: ListMusic,
+    tone: "bg-tertiary-container text-on-tertiary-container",
   },
   {
     title: "Resume",
     description: "在线简历",
     href: "/about/resume",
     icon: FileText,
+    tone: "bg-primary-container text-on-primary-container",
   },
 ]
 
@@ -59,24 +63,33 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-4 lg:pt-14">
-          <h2 className="font-medium text-primary text-sm tracking-wider">还有这些</h2>
-          {interests.map((item) => (
+        <section className="flex flex-col gap-3 lg:pt-14">
+          <h2 className="mx-1 mb-1 flex items-center gap-3 font-medium text-primary text-sm tracking-wider after:h-px after:flex-1 after:bg-border">
+            还有这些
+          </h2>
+          {interests.map((item, i) => (
             <SmartLink
               key={item.href}
               href={item.href}
-              className="group flex items-start gap-4 rounded-panel border border-glass-border bg-glass p-5 shadow-md backdrop-blur-glass transition-shadow hover:shadow-glow"
+              style={{ "--i": i } as CSSProperties}
+              className="rise press group flex items-center gap-4 rounded-panel bg-surface-container p-5 transition-[border-radius] duration-500 ease-spring hover:rounded-[2rem] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+              <span
+                className={cn(
+                  "flex size-12 shrink-0 items-center justify-center rounded-2xl transition-[border-radius,rotate] duration-500 ease-spring group-hover:rotate-[-8deg] group-hover:rounded-3xl",
+                  item.tone,
+                )}
+              >
                 <item.icon className="size-5" />
               </span>
-              <span className="min-w-0">
-                <span className="flex items-baseline gap-2 font-display font-semibold text-lg">
-                  {item.title}
-                </span>
-                <span className="mt-1 block text-muted-foreground text-sm leading-relaxed">
+              <span className="min-w-0 flex-1">
+                <span className="block font-display font-semibold text-lg">{item.title}</span>
+                <span className="mt-0.5 block text-muted-foreground text-sm leading-relaxed">
                   {item.description}
                 </span>
+              </span>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[background-color,color] duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowRight className="size-4" />
               </span>
             </SmartLink>
           ))}

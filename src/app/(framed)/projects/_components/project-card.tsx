@@ -3,14 +3,21 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Project } from "#site/content"
 import { GithubIcon } from "@/components/brand-icons"
+import { cn } from "@/lib/utils"
 
 export function ProjectCard({ project }: { project: Project }) {
   const { slug, title, description, types, tags, cover, icon, live, github, hasArticle } = project
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-glass-border bg-glass shadow-sm backdrop-blur-glass transition-shadow hover:shadow-md">
+    // Tonal card; hovering morphs its corners and lifts the cover into a rounder inset.
+    <article
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-panel bg-surface-container p-2 transition-[border-radius] duration-500 ease-spring hover:rounded-[2rem]",
+        hasArticle && "press",
+      )}
+    >
       {/* Cover slot — image if provided, otherwise a soft branded placeholder */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-primary-soft">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-primary-container transition-[border-radius] duration-500 ease-spring group-hover:rounded-3xl">
         {cover ? (
           <Image
             src={cover.src}
@@ -38,7 +45,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {types.map((type) => (
             <span
               key={type}
-              className="rounded-full bg-background/80 px-3 py-1 font-medium text-foreground text-xs backdrop-blur-sm"
+              className="rounded-[8px] bg-background/85 px-2.5 py-1 font-medium text-foreground text-xs backdrop-blur-sm"
             >
               {type}
             </span>
@@ -46,7 +53,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display font-semibold text-lg">
             {hasArticle ? (
@@ -65,7 +72,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${title} 源码 (GitHub)`}
-                className="flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="press flex size-9 items-center justify-center rounded-[18px] bg-surface-container-high text-muted-foreground transition-[border-radius,color] duration-500 ease-spring hover:rounded-[10px] hover:text-foreground"
               >
                 <GithubIcon className="size-4" />
               </a>
@@ -76,7 +83,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`访问 ${title}`}
-                className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80"
+                className="press flex size-9 items-center justify-center rounded-[18px] bg-primary text-primary-foreground transition-[border-radius] duration-500 ease-spring hover:rounded-[10px]"
               >
                 <ArrowUpRight className="size-4" />
               </a>
@@ -90,7 +97,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full bg-muted px-2.5 py-1 font-medium text-muted-foreground text-xs"
+              className="rounded-[8px] bg-surface-container-high px-2.5 py-1 font-medium text-muted-foreground text-xs"
             >
               {tag}
             </li>

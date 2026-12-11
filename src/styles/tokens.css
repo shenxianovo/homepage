@@ -1,6 +1,8 @@
 /* ============================================================
    Design tokens — single source of truth
-   Style: soft green + airy whitespace + minimal glass UI
+   Style: a glass frame (Apple / Fluent) holding Material 3 Expressive
+   parts: tonal containers instead of hairlines, shapes that morph on
+   hover and press, springy motion.
    Color space: oklch. Overrides shadcn semantic tokens.
    ============================================================ */
 
@@ -33,6 +35,16 @@
   --accent: oklch(0.95 0.035 132);
   --accent-foreground: oklch(0.3 0.06 150);
 
+  /* --- Material tonal roles: filled surfaces replace borders inside the frame.
+         Containers stay slightly translucent so the glass frame reads through. --- */
+  --surface-container: oklch(0.95 0.018 132 / 0.85);
+  --surface-container-high: oklch(0.93 0.018 132 / 0.82);
+  --primary-container: oklch(0.92 0.06 138);
+  --on-primary-container: oklch(0.33 0.08 142);
+  --tertiary-container: oklch(0.92 0.045 190);
+  --on-tertiary-container: oklch(0.36 0.06 195);
+  --state-layer: oklch(0.21 0.042 265); /* hover / press tint, used at low opacity */
+
   /* --- feedback --- */
   --destructive: oklch(0.577 0.245 27.325);
   --warn: oklch(0.75 0.15 75); /* amber: needs an extra step (e.g. a key change) */
@@ -50,11 +62,8 @@
   /* --- elevation: hazy float, never heavy black --- */
   --shadow-sm: 0 2px 8px oklch(0.21 0.042 265 / 0.04);
   --shadow-md: 0 8px 24px oklch(0.21 0.042 265 / 0.06);
-  --shadow-glow: 0 0 40px oklch(0.68 0.14 142 / 0.15);
 
   /* --- glass --- */
-  --glass-bg: oklch(1 0 0 / 0.85);
-  --glass-border: oklch(1 0 0 / 0.6);
   --glass-blur: 12px;
 
   /* --- ambient backgrounds (the soul of the design) --- */
@@ -97,6 +106,14 @@
   --accent: oklch(0.3 0.035 150);
   --accent-foreground: oklch(0.95 0.01 120);
 
+  --surface-container: oklch(0.27 0.022 150 / 0.72);
+  --surface-container-high: oklch(0.31 0.026 150 / 0.8);
+  --primary-container: oklch(0.36 0.07 145);
+  --on-primary-container: oklch(0.9 0.09 138);
+  --tertiary-container: oklch(0.35 0.05 195);
+  --on-tertiary-container: oklch(0.9 0.05 190);
+  --state-layer: oklch(0.95 0.01 120);
+
   --destructive: oklch(0.704 0.191 22.216);
   --warn: oklch(0.8 0.14 75);
 
@@ -106,10 +123,6 @@
 
   --shadow-sm: 0 2px 8px oklch(0 0 0 / 0.3);
   --shadow-md: 0 8px 24px oklch(0 0 0 / 0.4);
-  --shadow-glow: 0 0 40px oklch(0.76 0.15 142 / 0.2);
-
-  --glass-bg: oklch(0.24 0.022 150 / 0.7);
-  --glass-border: oklch(1 0 0 / 0.1);
 
   --bg-gradient: radial-gradient(
     circle at 20% 20%,

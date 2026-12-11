@@ -31,7 +31,7 @@ export default function PlaylistPage() {
           <PageHeading title={playlist.title} />
           <p className="max-w-xl text-muted-foreground leading-relaxed">{playlist.description}</p>
         </div>
-        <div className="rounded-lg border border-border bg-card px-4 py-3 text-muted-foreground text-sm">
+        <div className="rounded-panel bg-surface-container px-5 py-3.5 text-muted-foreground text-sm">
           <p>
             {playlist.rangeLabel} <b className="font-mono text-foreground">{myVocalRange}</b>，
             {playlist.rangeNote}

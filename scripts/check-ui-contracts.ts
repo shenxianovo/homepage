@@ -52,6 +52,21 @@ assert.deepEqual(
   "Project cards link to every article and nothing else",
 )
 
+// Shape morphs need finite radii: animating from `rounded-full` (an infinite radius)
+// stays round until the last frame, then snaps, and a spring overshoot flashes square.
+const { readdir } = await import("node:fs/promises")
+const sources = (await readdir("src", { recursive: true })).filter((file) => file.endsWith(".tsx"))
+for (const file of sources) {
+  const text = await readFile(path.join("src", file), "utf8")
+  for (const [literal] of text.matchAll(/"[^"\n]*"/g)) {
+    const morphs = /(?:^|[\s:"])(?:[\w-]+:)+rounded-|transition-\[[^\]]*border-radius/.test(literal)
+    assert.ok(
+      !(morphs && /(?:^|[\s:"])(?:[\w-]+:)*rounded-(?:[trbl]{1,2}-)?full\b/.test(literal)),
+      `${file}: a morphing shape uses rounded-full; use half the height in px instead\n${literal}`,
+    )
+  }
+}
+
 console.log(
-  "PASS: initial render visibility, custom radius merge, resume anchors, project cards and article links",
+  "PASS: initial render visibility, custom radius merge, resume anchors, project cards and article links, finite morph radii",
 )

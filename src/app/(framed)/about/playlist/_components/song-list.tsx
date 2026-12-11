@@ -153,12 +153,12 @@ export function SongList({ songs }: { songs: Song[] }) {
   const filterControls = (
     <>
       <ToggleGroup
-        variant="segment"
+        variant="connected"
         aria-label={playlist.filtersLabel}
         value={[filter]}
         onValueChange={([next]) => setFilter(next as Filter)}
         deselectable={false}
-        className="max-w-full gap-0.5 overflow-x-auto rounded-full border border-border p-[3px] [scrollbar-width:none] md:order-1 md:shrink-0"
+        className="max-w-full gap-0.5 overflow-x-auto [scrollbar-width:none] md:order-1 md:shrink-0"
       >
         {FILTERS.map((id) => (
           <ToggleGroupItem
@@ -167,10 +167,10 @@ export function SongList({ songs }: { songs: Song[] }) {
             aria-controls="playlist-songs"
             // Pressing the current filter changes no value but still clears a random pick.
             onClick={() => setPicked(null)}
-            className="h-9 px-3 md:h-8"
+            className="h-10 px-3.5"
           >
             {playlist.filters[id]}
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="font-mono text-[11px] opacity-70">
               {id === "all" ? searched.length : searched.filter((s) => s.kind === id).length}
             </span>
           </ToggleGroupItem>
@@ -215,7 +215,7 @@ export function SongList({ songs }: { songs: Song[] }) {
               aria-label={playlist.searchLabel}
               aria-controls="playlist-songs"
               placeholder={playlist.searchPlaceholder}
-              className="h-10 rounded-full border-border bg-background py-2 pr-4 pl-10 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring dark:bg-background"
+              className="h-10 rounded-full border-transparent bg-surface-container-high py-2 pr-4 pl-10 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring dark:bg-surface-container-high"
             />
           </div>
           <Button
@@ -235,7 +235,7 @@ export function SongList({ songs }: { songs: Song[] }) {
             href="#playlist-top"
             aria-label={playlist.backToTop}
             className={cn(
-              "flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted md:hidden",
+              "press flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground md:hidden",
               focusRing,
             )}
           >
@@ -271,9 +271,9 @@ export function SongList({ songs }: { songs: Song[] }) {
                 href={`#${group.id}`}
                 aria-current={activeGroup === group.id ? "location" : undefined}
                 className={cn(
-                  "flex justify-between gap-2 whitespace-nowrap rounded-md px-2.5 py-1 transition-colors",
+                  "flex justify-between gap-2 whitespace-nowrap rounded-full px-3 py-1 transition-colors",
                   activeGroup === group.id
-                    ? "bg-primary-soft font-semibold text-foreground"
+                    ? "bg-primary-container font-semibold text-on-primary-container"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -295,7 +295,7 @@ export function SongList({ songs }: { songs: Song[] }) {
                 className="scroll-mt-[var(--bar-h,4rem)]"
               >
                 {/* An opaque band: the frame is translucent over a gradient, so no fill can blend in. */}
-                <div className="sticky top-[var(--bar-h,4rem)] z-10 -mx-3 mt-3 flex items-baseline gap-2 rounded-md bg-muted px-3 py-1.5">
+                <div className="sticky top-[var(--bar-h,4rem)] z-10 -mx-3 mt-3 flex items-baseline gap-2 rounded-[12px] bg-secondary px-3 py-1.5">
                   <h2 id={`${group.id}-name`} className="font-bold font-sans text-[15px]">
                     {group.artist}
                   </h2>

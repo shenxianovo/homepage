@@ -18,7 +18,10 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30",
         link: "text-primary underline-offset-4 hover:underline",
-        chip: "rounded-full border-border text-muted-foreground hover:bg-muted hover:text-foreground",
+        // Matches the `chip` toggle: tonal, and rounds into a pill on hover.
+        chip: "press rounded-[12px] bg-surface-container-high text-muted-foreground transition-[border-radius,color] duration-500 ease-spring hover:rounded-[20px] hover:text-foreground",
+        tonal:
+          "press bg-surface-container-high text-foreground transition-[border-radius] duration-500 ease-spring",
       },
       size: {
         default:

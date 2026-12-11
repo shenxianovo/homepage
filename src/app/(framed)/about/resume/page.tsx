@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 })
 
 const actionClass =
-  "flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 font-medium text-sm transition-colors hover:border-primary hover:text-primary-dark dark:hover:text-primary"
+  "press flex h-11 items-center gap-2.5 rounded-2xl bg-surface-container-high px-4 font-medium text-sm transition-[border-radius] duration-500 ease-spring hover:rounded-[22px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
 
 export default function ResumePage() {
   const [primary, ...contacts] = resumePage.contacts
@@ -38,10 +38,7 @@ export default function ResumePage() {
           <div className="flex flex-col gap-2">
             <SmartLink
               href={primary.href}
-              className={cn(
-                actionClass,
-                "border-transparent bg-primary text-primary-foreground hover:border-transparent hover:bg-primary-dark hover:text-primary-foreground dark:hover:text-primary-foreground",
-              )}
+              className={cn(actionClass, "bg-primary text-primary-foreground")}
             >
               <primary.icon aria-hidden="true" className="size-4" />
               {primary.text}
@@ -65,9 +62,10 @@ export default function ResumePage() {
 
         <div className="min-w-0 max-lg:mt-6">
           {resume.facts.length > 0 ? (
-            <dl className="mb-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
+            // Tiles 4px apart; clipping the group rounds only its outer corners.
+            <dl className="mb-10 grid grid-cols-2 gap-1 overflow-hidden rounded-panel md:grid-cols-4">
               {resume.facts.map((fact) => (
-                <div key={fact.label} className="bg-card px-4 py-3">
+                <div key={fact.label} className="rounded-[6px] bg-surface-container px-4 py-3">
                   <dt className="text-muted-foreground text-xs">{fact.label}</dt>
                   <dd className="mt-0.5 font-semibold text-sm">{fact.value}</dd>
                 </div>

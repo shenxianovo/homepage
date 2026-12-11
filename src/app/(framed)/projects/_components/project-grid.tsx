@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { type CSSProperties, useMemo, useState } from "react"
 import type { Project } from "#site/content"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { projectsPage } from "@/data/site"
@@ -21,15 +21,15 @@ export function ProjectGrid({ projects, types }: { projects: Project[]; types: s
   return (
     <div>
       <ToggleGroup
-        variant="chip"
+        variant="connected"
         aria-label={projectsPage.filtersLabel}
         value={[active]}
         onValueChange={([next]) => setActive(next)}
         deselectable={false}
-        className="flex-wrap gap-2"
+        className="flex-wrap gap-0.5"
       >
         {tabs.map((tab) => (
-          <ToggleGroupItem key={tab} value={tab} className="px-4 py-2">
+          <ToggleGroupItem key={tab} value={tab} className="h-10 px-5">
             {tab}
           </ToggleGroupItem>
         ))}
@@ -37,12 +37,14 @@ export function ProjectGrid({ projects, types }: { projects: Project[]; types: s
 
       <div
         className={cn(
-          "mt-8 grid gap-6 sm:grid-cols-2",
+          "mt-8 grid gap-4 sm:grid-cols-2",
           projects.length >= 3 ? "lg:grid-cols-3" : "max-w-4xl",
         )}
       >
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {visible.map((project, i) => (
+          <div key={project.slug} className="rise" style={{ "--i": i } as CSSProperties}>
+            <ProjectCard project={project} />
+          </div>
         ))}
       </div>
     </div>

@@ -31,6 +31,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* --- Material tonal roles --- */
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
   /* --- brand extensions --- */
   --color-primary-dark: var(--primary-dark);
   --color-primary-soft: var(--primary-soft);
@@ -46,17 +54,20 @@
   --radius-panel: var(--panel-radius);
   --radius-frame: var(--frame-radius);
 
-  /* --- elevation + glow --- */
+  /* --- elevation --- */
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
-  --shadow-glow: var(--shadow-glow);
 
   /* --- ambient backgrounds --- */
   --background-image-bg-gradient: var(--bg-gradient);
   --background-image-hero-glow: var(--hero-glow);
 
   /* --- glass --- */
-  --color-glass: var(--glass-bg);
-  --color-glass-border: var(--glass-border);
   --blur-glass: var(--glass-blur);
+}
+
+/* Motion: `ease-emph` for movement and fades, `ease-spring` (overshoots) for shape morphs. */
+@theme {
+  --ease-emph: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
 }

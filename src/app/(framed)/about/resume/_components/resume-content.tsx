@@ -59,7 +59,7 @@ function ResumeEntry({ title, role, period, summary, tags = [], children }: Resu
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-primary-soft px-2.5 py-0.5 font-medium text-primary-dark text-xs dark:text-primary"
+                className="rounded-[8px] bg-primary-container px-2.5 py-0.5 font-medium text-on-primary-container text-xs"
               >
                 {tag}
               </li>

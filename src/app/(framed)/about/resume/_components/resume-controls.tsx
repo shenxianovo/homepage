@@ -71,15 +71,15 @@ export function ModeToggle({ className }: { className?: string }) {
 
   return (
     <ToggleGroup
-      variant="segment"
+      variant="connected"
       aria-label={resumePage.modesLabel}
       value={[mode]}
       onValueChange={([next]) => setMode(next as Mode)}
       deselectable={false}
-      className={cn("rounded-full border border-border bg-card p-[3px]", className)}
+      className={cn("gap-0.5", className)}
     >
       {(["brief", "full"] as const).map((id) => (
-        <ToggleGroupItem key={id} value={id} className="px-3 py-1 lg:px-3.5">
+        <ToggleGroupItem key={id} value={id} className="h-9 px-4">
           {resumePage.modes[id]}
         </ToggleGroupItem>
       ))}
@@ -121,18 +121,18 @@ export function ResumeToc({ sections, className }: { sections: TocSection[]; cla
 
   return (
     <nav ref={navRef} aria-label={resumePage.tocLabel} className={cn("relative", className)}>
-      <ul className="flex gap-1.5 lg:flex-col lg:gap-0 lg:border-border lg:border-l">
+      <ul className="flex gap-1 lg:flex-col">
         {sections.map((section) => (
           <li key={section.id} className="shrink-0">
             <a
               href={`#${section.id}`}
               aria-current={active === section.id ? "location" : undefined}
               className={cn(
-                "block whitespace-nowrap rounded-full border px-3 py-1.5 text-sm transition-colors lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:px-3.5",
+                "press block whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm transition-colors lg:py-2",
                 focusRing,
                 active === section.id
-                  ? "border-primary bg-primary-soft font-semibold text-foreground lg:bg-transparent"
-                  : "border-border text-muted-foreground hover:text-foreground lg:border-transparent",
+                  ? "bg-primary-container font-semibold text-on-primary-container"
+                  : "text-muted-foreground hover:text-foreground max-lg:bg-surface-container",
               )}
             >
               {section.title}

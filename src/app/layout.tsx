@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { SiteJsonLd } from "@/components/json-ld"
+import { Ripple } from "@/components/ripple"
+import { ShapeDefs } from "@/components/shape-defs"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/data/site"
 import { siteTitle } from "@/lib/metadata"
@@ -22,6 +24,8 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <SiteJsonLd />
+        <ShapeDefs />
+        <Ripple />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

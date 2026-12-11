@@ -78,9 +78,21 @@ _Avoid_: 卡片、时间线节点
   `theme.css`（映射成 Tailwind utilities）→ `base.css`（重置 + 特效，
   含 hero-feather 遮罩，旋钮说明见文件内注释）。改色只改 tokens.css。
   `prose.css` 是长文排版，只用 token 映射出的 utilities。
+- **视觉分层** — 外层是玻璃框架（Apple / Fluent 的半透明卡片 + 背景渐变），框架内的
+  部件按 Material 3 Expressive 做：
+  | 做法 | 落在哪 |
+  |---|---|
+  | 用色调容器分层，不用描边和阴影 | `surface-container(-high)`、`primary/tertiary-container`；容器略透明，透出玻璃框架 |
+  | 悬停、按下时形状变形 | 卡片圆角 24→32、图标块变圆并转一点、按钮按下变方；过渡用 `ease-spring`。变形用具体半径（高度一半），不用 `rounded-full`，`check:ui` 会查 |
+  | 状态层 + 波纹 | 可点的面加 `.press`（`base.css`），`components/ripple.tsx` 一个全局监听负责波纹 |
+  | 表现性形状 | 头像裁成 9 瓣饼干形（`shape-defs.tsx` 的 `cookie9`，与 pwq.cat 同款） |
+  | 明暗切换 | 两态按钮，切到和系统一致时回到「跟随系统」；新配色从按钮处圆形扩散 |
+  | 首页视差 | 吉祥物插画拆成 5 层（`public/images/hero/`：天空、树冠、吉祥物、草坡、光点），被挡住的部分已补全；按景深跟随指针位移，图层到齐后整体淡入。原图 `hero-mascot.png` 保留作分享卡片 |
+
+  保留的站点特征：Sora 标题 + 绿点、吉祥物背景、玻璃框架、绿色主色。
 - **交互组件** — 弹出、切换等交互行为走 UI SDK（`@ui-sdk/react`），外观在
-  `src/components/ui/`：toggle 定义站点的两种胶囊样式，`segment`（带边框的轨道内）和
-  `chip`（独立药丸）；popover 的进出场用 `data-starting-style` / `data-ending-style`
+  `src/components/ui/`：toggle 定义两种样式，`connected`（连体按钮组，选中项变成整颗胶囊）和
+  `chip`（独立切换）；popover 的进出场用 `data-starting-style` / `data-ending-style`
   过渡，不引 tw-animate-css。`globals.css` 第一行引入 `@ui-sdk/core/layer.css`，
   让站点样式总能覆盖 UI SDK 的基础样式。
 - **品牌图标** — GitHub/LinkedIn/Bilibili 等品牌 SVG 手绘在

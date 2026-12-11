@@ -40,6 +40,20 @@
   mask-size: 100% 100%;
 }
 
+/* Hero parallax: each layer shifts by the pointer offset (--px / --py, set by
+   mascot-background.tsx) times its depth. The slight scale hides the edges a
+   shifted layer would otherwise expose. */
+.parallax-layer {
+  translate: calc(var(--px, 0) * var(--depth) * 28px) calc(var(--py, 0) * var(--depth) * 14px);
+  scale: 1.08;
+}
+
+@keyframes lights-drift {
+  to {
+    translate: 6px -12px;
+  }
+}
+
 /* Content remains visible without JavaScript; reduced motion skips the fade. */
 @keyframes enter {
   from {
@@ -50,22 +64,197 @@
   }
 }
 
-/* Plays whenever the theme icon becomes visible; next-themes disables transitions, not animations. */
-@keyframes theme-icon-enter {
+/* Cards rise in one after another; callers set `--i` to the item's index. */
+@keyframes rise {
   from {
     opacity: 0;
-    rotate: -90deg;
+    translate: 0 14px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .theme-icon {
-    animation: theme-icon-enter 0.2s;
+  .rise {
+    animation: rise 0.7s var(--ease-emph) both;
+    animation-delay: calc(var(--i, 0) * 50ms + 60ms);
   }
   .page-enter {
     animation: enter 0.2s ease-out;
   }
-  .mascot-enter {
-    animation: enter 0.8s ease-out;
+  /* With scripts, the scene waits hidden for its layers (data-ready) and fades in
+     as one picture. Without scripts it just shows. */
+  @media (scripting: enabled) {
+    .hero-scene:not([data-ready]) {
+      opacity: 0;
+    }
+    .hero-scene[data-ready] {
+      animation: enter 0.8s ease-out;
+    }
   }
+  .lights-drift {
+    animation: lights-drift 7s ease-in-out infinite alternate;
+  }
+}
+
+/* Material state layer: pressable surfaces tint with their own text color on
+   hover and focus, and the Ripple component adds a ripple from the press point.
+   In the components layer so utilities can still change position or overflow. */
+@layer components {
+  .press {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+  }
+  .press::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  /* `data-held`: keeps the hover look while a view transition hides the hover state. */
+  .press:hover::before,
+  .press[data-held]::before {
+    opacity: 0.08;
+  }
+  .press:focus-visible::before {
+    opacity: 0.12;
+  }
+  .press:disabled::before,
+  .press[aria-disabled="true"]::before {
+    opacity: 0;
+  }
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.14;
+  scale: 0;
+  pointer-events: none;
+  animation: ripple 0.5s var(--ease-emph) forwards;
+  transition: opacity 0.35s;
+}
+.ripple[data-out] {
+  opacity: 0;
+}
+@keyframes ripple {
+  to {
+    scale: 1;
+  }
+}
+
+/* Theme toggle: one shape is both sun and moon. The moon's bite slides in and
+   the rays fold away. Keyframes rather than transitions, because next-themes
+   switches transitions off while it changes the theme; the `.dark` class set
+   before first paint picks which pose to play into. */
+.theme-glyph {
+  transform-origin: center;
+  animation: 0.6s var(--ease-spring) both;
+}
+/* Parts turn around the viewBox center (12, 12), whatever size the icon renders at. */
+.theme-glyph .core,
+.theme-glyph .bite,
+.theme-glyph .rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: 0.6s var(--ease-spring) both;
+}
+.theme-glyph {
+  animation-name: glyph-sun;
+}
+.theme-glyph .core {
+  animation-name: core-sun;
+}
+.theme-glyph .bite {
+  animation-name: bite-sun;
+}
+.theme-glyph .rays {
+  animation-name: rays-sun;
+}
+.dark .theme-glyph {
+  animation-name: glyph-moon;
+}
+.dark .theme-glyph .core {
+  animation-name: core-moon;
+}
+.dark .theme-glyph .bite {
+  animation-name: bite-moon;
+}
+.dark .theme-glyph .rays {
+  animation-name: rays-moon;
+}
+@keyframes glyph-sun {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+@keyframes core-sun {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scale(0.55);
+  }
+}
+@keyframes bite-sun {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(9px, -9px);
+  }
+}
+@keyframes rays-sun {
+  from {
+    transform: scale(0.4) rotate(-45deg);
+    opacity: 0;
+  }
+}
+@keyframes glyph-moon {
+  from {
+    transform: rotate(90deg);
+  }
+}
+@keyframes core-moon {
+  from {
+    transform: scale(0.55);
+  }
+}
+@keyframes bite-moon {
+  from {
+    transform: translate(9px, -9px);
+  }
+}
+@keyframes rays-moon {
+  to {
+    transform: scale(0.4) rotate(-45deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-glyph,
+  .theme-glyph * {
+    animation-duration: 0s;
+  }
+}
+
+/* The new theme spreads as a circle from the toggle (see theme-toggle.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Expressive "cookie" shape for the avatar; the path lives in shape-defs.tsx. */
+.cookie {
+  clip-path: url(#cookie9);
 }

@@ -57,11 +57,11 @@
     }
 
     & :not(pre) > code {
-      @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+      @apply rounded-md bg-surface-container-high px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
     }
 
     & pre {
-      @apply overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-sm leading-relaxed;
+      @apply overflow-x-auto rounded-2xl bg-surface-container p-5 text-sm leading-relaxed;
     }
 
     /* rehype-pretty-code emits both themes as CSS variables on each token. */
@@ -74,7 +74,7 @@
     }
 
     & img {
-      @apply rounded-lg border border-border;
+      @apply rounded-2xl;
     }
 
     & table {

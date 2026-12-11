@@ -6,18 +6,20 @@ import type * as React from "react"
 import { cn, type WithClassName } from "@/lib/utils"
 
 /**
- * The site's pill toggles. `segment` sits inside a bordered track and lights up
- * softly; `chip` stands alone and fills with the primary color when pressed.
+ * The site's toggles, Material 3 Expressive style: tonal at rest, filled with
+ * the primary color when pressed, and the pressed one morphs into a full pill.
+ * - `connected`: a button group whose segments sit 2px apart; the ends are
+ *   round and the inner corners square until a segment is picked.
+ * - `chip`: a standalone toggle.
  * Heights and padding differ per page, so callers set them.
  */
 const toggleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "press inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap bg-surface-container-high font-medium text-muted-foreground text-sm transition-[border-radius,background-color,color] duration-500 ease-spring hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-pressed:rounded-[20px] aria-pressed:bg-primary aria-pressed:text-primary-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        segment:
-          "text-muted-foreground hover:text-foreground aria-pressed:bg-primary-soft aria-pressed:text-foreground",
-        chip: "border border-border text-muted-foreground hover:bg-muted hover:text-foreground aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-glow",
+        connected: "rounded-[8px] first:rounded-l-[20px] last:rounded-r-[20px]",
+        chip: "rounded-[12px]",
       },
     },
     defaultVariants: {
