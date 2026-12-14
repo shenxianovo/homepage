@@ -68,7 +68,7 @@ export const home = {
 type Social = { label: string; href: string; icon: IconType }
 
 const github: Social = { label: "GitHub", href: "https://github.com/shenxianovo", icon: GithubIcon }
-const email: Social = { label: "邮箱", href: "mailto:shenxianovo@outlook.com", icon: Mail }
+const email: Social = { label: "邮箱", href: "mailto:shenxianovo@gmail.com", icon: Mail }
 
 export const socials: Social[] = [
   github,
@@ -143,7 +143,7 @@ export const projectsPage = {
 export const resumePage = {
   // The first contact is the primary action; text is shown as written.
   contacts: [
-    { ...email, text: "shenxianovo@outlook.com" },
+    { ...email, text: "shenxianovo@gmail.com" },
     { ...github, text: "github.com/shenxianovo" },
   ],
   tocLabel: "简历目录",

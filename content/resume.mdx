@@ -17,7 +17,7 @@ facts:
 
 - **现在：** 在校完成毕业设计（Orisumi）与个人项目，准备 2027 届求职
 - **想做的事：** 后端、全栈、研发效能与可观测。前后端、客户端到嵌入式都能上手，比起被岗位角色限制，更想围绕问题本身把东西做完。
-- **联系方式：** [shenxianovo@outlook.com](mailto:shenxianovo@outlook.com) · [GitHub](https://github.com/shenxianovo)
+- **联系方式：** [shenxianovo@gmail.com](mailto:shenxianovo@gmail.com) · [GitHub](https://github.com/shenxianovo)
 - **给 Agent：** 更完整的经历和想法写在 [shenxianovo/me](https://github.com/shenxianovo/me)，从 ME.md 按索引读。
 
 </ResumeSection>
@@ -25,16 +25,16 @@ facts:
 <ResumeSection id="internships" title="实习经历" description="目前三段，产品和研发都干过">
 
 <ResumeEntry
-  title="字节跳动 Data-AML · ModelHub"
+  title="字节跳动 · Seed MaaS"
   role="AI 应用开发实习生"
   period="2026.08 — 2026.11"
   summary="在公司级大模型接入平台做凭据安全，顺便摸索怎么让 Agent 真正帮上忙。"
   tags={["Go", "LLM Gateway", "凭据安全", "Agent", "工程效能"]}
 >
 
-- **模型账号凭据加密**：负责把厂商凭据从明文迁到密文。只在保存和读取两头动手，按区域、按 Product 灰度；迁移期用「双读比对」确认密文和明文是同一份东西，再分批删掉明文。上线后它真的拦下过几次配置被改错的情况，线上没有用到错误的凭据。
-- **流量分析**：参与意图识别链路的改造；写了一个把原始调用记录还原成会话的小工具，用来看业务到底在拿模型做什么。（什么赛博监工。。。）还原之后才发现，看着像用户输入的内容有六成多其实是内部评审 Agent 发的。
-- **AI 辅助开发与工作区建设**：代码大多交给 Agent 写，我负责定约束和验收；把十余个仓库与业务知识整理成 Agent 读得懂的工作区，开工规则、术语、任务卡和 ADR 各有固定位置，并用 Fumadocs 搭了文档站方便自己看。~~拿了个内部的「AI 提效达人」勋章。~~
+- **模型账号凭据加密**：平台上的厂商凭据原本全是明文，有泄露和盗用风险，迁移时又不能中断模型调用。我负责把它们迁到密文：只在保存和读取两头动手，按区域、按 Product 分阶段灰度。迁移期间逐个账号「双读比对」密文和明文，不一致就回退并告警，确认没问题再分批删掉明文。最后 4 个区域 4.2 万多个账号完成在线清理，期间拦下 3 次配置被改错的情况，全程没有用错凭据。
+- **调用分析**：为意图识别做前期调研，写了一个工具，把不同协议的原始调用记录还原成会话，用来看业务到底在拿模型做什么（什么赛博监工。。。）。2.8 万次调用还原出 7,100 多个会话后才发现，看着像用户输入的内容约 64% 其实是内部评审 Agent 发的，于是在看板上加了过滤视图。
+- **AI 辅助开发与工作区建设**：代码大多交给 Agent 写，我负责定约束和验收；把十余个仓库与业务知识整理成团队和 Agent 共用的工作区，开工规则、术语、任务卡和 ADR 各有固定位置，并用 Fumadocs 搭了文档站方便自己看。~~拿了个内部的「AI 提效达人」勋章（Top 3%）。~~
 
 </ResumeEntry>
 
@@ -48,13 +48,13 @@ facts:
 
 [花生](https://www.huasheng.cn/)是一款视频创作 Agent：用户说想做什么，Agent 负责把想法一步步变成视频。
 
-- **草稿结构预研**：搭 Demo、调研社区方案，提出用 HTML 替代 JSON 作为统一草稿结构，让人手动编辑和 Agent 写代码改的是同一份东西。方案被团队采纳。
-- **成本治理**：找出 Agent 对话的高成本问题并推动换用低成本模型；治理新用户赠送积分的套利行为，推动业务毛利由负转正。分析最后沉淀成团队在用的 T+1 BI 报表。
+- **草稿结构预研**：原来的草稿是两套 JSON，想加动效和转场都很难扩展。我先用 Python / Flask 写了 MGFlow，把整条流程的数据理清楚；再调研 Remotion、HyperFrames 等社区方案，用动效原型验证了用 HTML 做统一草稿：编辑器里拖拽和 Agent 改代码，改的是同一份文件。方案被团队采纳，由技术同事接手进入新版本开发。
+- **成本分析**：核对了连续 3 天的全量数据，定位到两个问题：新用户薅注册赠送的积分，Agent 对话成本偏高。为此搭了 T+1 BI 报表，后来成了团队在用的报表。团队收紧风控、换用低成本模型后，注册赠送积分的消耗下降了 80%。
 
 </ResumeEntry>
 
 <ResumeEntry
-  title="网易云音乐"
+  title="网易云音乐 · AI 音乐实验室"
   role="AI 音乐工程实习生"
   period="2026.01 — 2026.04"
   summary="一套内部 AI 音乐生成系统，也是我第一次真正接触线上软件工程。"
@@ -64,7 +64,7 @@ facts:
 一套给产运团队使用的内部 AI 音乐生成系统，约 20 人日常使用，每天有数百次生成请求。现在回头看规模并不大，但这是我进入 AI 应用开发这个方向的起点。
 
 - 重构 AI 写词工作流。在数据库结构不方便变更的约束下，用 JSON 扩展字段实现多维度动态分流，让新类型不需要改表或迁移历史数据就能上线。
-- 独立开发并验证了唱法迁移功能，在验证中发现“必须提供歌词”这个模型边界，进而影响了交互设计。
+- 独立开发并验证了唱法迁移功能。测试中发现缺歌词会导致发音失真，于是推动产品把歌词改为必填项。
 - 处理过特殊字符、异常 JSON、SQL 拼接等问题。也是从这些问题开始，我第一次真正意识到“能跑”和“能稳定地在线上跑”是两回事，并逐渐建立起边界条件与防御性编程的意识。
 
 </ResumeEntry>
@@ -75,13 +75,13 @@ facts:
 
 <ResumeEntry
   title="Orisumi"
-  role="全栈个人项目"
+  role="跨设备个人活动记录"
   period="2026.02 — 现在"
   summary="服务可以做可观测，那么人为什么不行？于是我开始记录自己的活动，试着回答“我的时间都去了哪里”。"
-  tags={["ASP.NET Core", "PostgreSQL", "React", "Swift", "Aspire"]}
+  tags={["C#", "WinUI 3", "Swift", "SQLite"]}
 >
 
-想做的是一份以人为主体、长期保存的经历记录。从 Windows / macOS 客户端、后端、Web 控制台到部署运维，都是自己（和 Agent）做的。
+想做的是一份以人为主体、长期保存的经历记录。用 C#（WinUI 3）和 Swift 采集 macOS、Windows、浏览器和 Agent 会话，存进本地 SQLite，在设备之间点对点同步。2 月起一直在记，现在两台主力设备都在日常跑。
 
 设备、应用和 AI 助手都会换，但经历过去就没法再采集了。Orisumi 把来自不同设备和软件的观测连同上下文一起存下来，换掉采集和使用它的软件之后，数据也还能读懂。
 
@@ -94,16 +94,32 @@ facts:
 </ResumeEntry>
 
 <ResumeEntry
+  title="OrchardScreen"
+  role="Windows 直连 Mac 的远程桌面"
+  period="2026.11 — 现在"
+  summary="家里的 Mac mini 不接显示器，市面上的远程方案总差点意思，于是给 macOS 自带的屏幕共享写了个 Windows 客户端。"
+  tags={["C#", "WinUI 3", "FFmpeg", "Direct3D 11"]}
+>
+
+- **协议与传输**：实现 macOS 高性能屏幕共享协议，控制通道用 SRP 认证、AES-128 加密，画面走 SRTP/UDP；Mac 端什么都不用装就能直连。
+- **解码与渲染**：内置 FFmpeg，用 NVDEC 硬解 HEVC 4:4:4，D3D11 渲染；WASAPI 播放系统音频；虚拟屏随窗口自适应，支持丢包恢复。
+- 已开源，自己日常在用。
+
+[源码](https://github.com/shenxianovo/OrchardScreen) · [项目介绍](/projects/orchardscreen)
+
+</ResumeEntry>
+
+<ResumeEntry
   title="Catnet"
   role="个人基础设施与运维"
   period="2026.11 — 现在"
-  summary="用声明式配置管起来的个人 Tailnet 基础设施，连起 7 台云节点和家里的设备。"
+  summary="用声明式配置管起来的个人 Tailnet 基础设施，连起 7 台云节点和家里的设备，现在承载 7 个在线服务。"
   tags={["Tailscale", "Caddy", "Prometheus", "Grafana", "Casdoor", "Python"]}
 >
 
 - **声明式渲染与部署**：用 `catnet.json` 统一定义节点与服务清单，按角色层（基础、边缘入口、出口节点等）和节点层渲染配置，经 SSH 对比校验后下发，并用 Tailscale API 管理网络策略与节点状态。
 - **多边缘回源与统一认证**：多地域 Caddy 边缘节点经 Tailnet 将公网流量回源到云端源站和家里无公网入站的 Mac mini；自建 Casdoor 为自写应用和内部服务提供统一 SSO。
-- **可观测与工作站配置**：Prometheus、Blackbox、Grafana 与 Uptime Kuma 覆盖全节点指标采集、探活、代码生成的看板与告警；本机多 Agent 全局约定和运维 CLI 也收口在同一仓库管理。
+- **可观测与工作站配置**：Prometheus、Blackbox、Grafana 与 Uptime Kuma 覆盖全节点指标采集、探活、代码生成的看板与告警；本机多 Agent 全局约定、运维和派活 CLI 也收口在同一仓库管理。
 
 [服务门户](https://pwq.cat) · [服务状态](https://status.pwq.cat) · [服务器监控（需登录）](https://monitor.pwq.cat/)
 
@@ -131,7 +147,7 @@ facts:
 
 <ResumeEntry
   title="武汉大学动漫协会"
-  role="部长 → 社长"
+  role="演音部部长 → 社长"
   period="2024.06 — 2026.06"
   summary="几乎是整个大学生活的中心..."
   tags={["社团管理", "活动组织", "内容运营"]}
