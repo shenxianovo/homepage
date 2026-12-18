@@ -48,6 +48,21 @@
   scale: 1.08;
 }
 
+/* Mascot pupils sit inside the mascot parallax layer, sandwiched between the
+   sclera backing and the head cutout, so each pupil glides inside its socket.
+   The mouth sits on top of the cheek and pivots on its exact local center. */
+.mascot-pupil-left {
+  translate: var(--elx, 0px) var(--ely, 0px);
+}
+.mascot-pupil-right {
+  translate: var(--erx, 0px) var(--ery, 0px);
+}
+.mascot-mouth {
+  transform-origin: var(--mox, 70%) var(--moy, 48%);
+  translate: var(--mx, 0px) var(--my, 0px);
+  scale: var(--msx, 1) var(--msy, 1);
+}
+
 @keyframes lights-drift {
   to {
     translate: 6px -12px;
