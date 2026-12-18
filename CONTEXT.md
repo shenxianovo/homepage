@@ -4,9 +4,14 @@
 
 ## 站点结构
 
-- **Framed shell（框架外壳）** — 所有页面共享的持久外壳（圆角卡片 + header + footer），
+- **Framed shell（框架外壳）** — Next.js 页面共享的持久外壳（圆角卡片 + header + footer），
   位于 `(framed)` 路由组的 layout。导航时不重挂载，因此 header 的 `layoutId`
   nav pill 能在 tab 间滑动。
+- **Recap（年度报告）** — `/recap/<年份>` 直接展示 `public/recap/<年份>.html`。插画和字体
+  放在 `public/recap/assets/<年份>/`，封面预加载，其余资源按阅读进度加载。2026 年的中文字体
+  按封面用字分成两组，`@font-face` 的 `unicode-range` 指定封面字形。分享卡片与 canonical
+  写在文件头，页面登记在 `sitePages`。GitHub Pages 解析无扩展名地址，本地开发由
+  `next.config.ts` 重写到同一文件。
 - **Interests（兴趣入口）** — About 页右栏的"传送门"卡片区，链向兴趣子页
   （`/about/playlist`；将来 `/about/anime`）。兴趣子页一律挂在 `/about/*` 下。
 

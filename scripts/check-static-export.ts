@@ -37,6 +37,18 @@ for (const route of routes) {
     `${route}: og:url`,
   )
 
+  // Recaps also reference local fonts and illustrations in inline CSS and JavaScript.
+  if (route.startsWith("/recap/")) {
+    assert.doesNotMatch(
+      html,
+      /data:(?:font\/woff2|image\/(?:webp|avif));base64,/,
+      `${route}: keep fonts and illustrations separate from HTML`,
+    )
+    for (const match of html.matchAll(/["'](\/recap\/assets\/[^"']+)["']/g)) {
+      resources.add(match[1])
+    }
+  }
+
   // Exercise the URLs Next actually emitted, including responsive candidates.
   for (const match of html.matchAll(
     /\b(?:src|href)="(\/(?:optimized|_next\/static)\/[^"?]+)(?:\?[^"]*)?"/g,

@@ -6,6 +6,8 @@ AI agent 工作指引。保持准确 —— 结构或约定变化时同步更新
 
 home.pwq.cat 个人网站 —— Next.js App Router（Home / About / Projects + About 兴趣子页），共享一个持久 framed shell。项目内容经 Velite 用 MDX 驱动。Blog 是独立的 Astro 站（blog.shenxianovo.com），导航外链，**不在本仓库**。
 
+年度报告 `/recap/<年份>` 是独立全屏页面，HTML 和配套资源放在 `public/recap/`，加载方式与路由约定见 `CONTEXT.md`。
+
 ## 命令
 
 | 命令 | 作用 |

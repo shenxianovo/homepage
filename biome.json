@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!.next", "!.velite", "!node_modules", "!next-env.d.ts"]
+    "includes": ["**", "!.next", "!.velite", "!node_modules", "!next-env.d.ts", "!public/recap"]
   },
   "formatter": {
     "enabled": true,

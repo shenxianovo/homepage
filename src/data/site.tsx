@@ -131,6 +131,11 @@ export const sitePages = [
     description: "KTV 歌单，以及按我的音域算出的降调方案。",
   },
   { title: "Projects", href: "/projects", description: "个人项目列表，每个项目有一篇介绍文章。" },
+  {
+    title: "继续，下一首！ · 2026 年度人生报告",
+    href: "/recap/2026",
+    description: "把这一年做成一张专辑，25 首曲目，收录写代码、唱歌和在 VRChat 里看过的风景。",
+  },
 ]
 
 export const projectsPage = {

@@ -24,12 +24,13 @@ pnpm shoot        # Playwright 截图当前 dev 页面到 temp/shots/
 | 头像 / 首页背景图 | `public/images/profile.jpg` / `public/images/hero-mascot.png` |
 | 首页背景图遮罩与响应式显隐 | `src/app/(framed)/_components/mascot-background.tsx`、`src/styles/base.css` |
 | 在线简历内容 | `content/resume.mdx` |
+| 年度报告 | `public/recap/<年份>.html` 与 `public/recap/assets/<年份>/`（访问 `/recap/<年份>`） |
 | 项目列表 | `content/projects/<slug>.mdx`（封面图放同目录） |
 | 歌单数据 | `content/songs.yaml` |
 
 ## 架构与样式约定
 
-- **Next.js App Router**：所有页面共享 `(framed)` 路由组的持久外壳（`FramedShell`），切页时不卸载顶栏与底栏。
+- **Next.js App Router**：Next.js 页面共享 `(framed)` 路由组的持久外壳（`FramedShell`），切页时不卸载顶栏与底栏。
 - **就近组件**：页面专属组件放在对应路由的 `_components/` 下；跨页共享组件放 `src/components/`。
 - **样式三层**：`tokens.css`（oklch 原始变量）→ `theme.css`（映射为 Tailwind 工具类）→ `base.css`（基础重置、遮罩与淡入动画）。
 - **字体**：英文正文 Inter、英文标题 Sora、中文统一 Noto Sans SC，经 Fontsource 自托管在站内，按 Unicode 范围按需加载。
