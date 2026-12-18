@@ -68,7 +68,8 @@ export const home = {
 type Social = { label: string; href: string; icon: IconType }
 
 const github: Social = { label: "GitHub", href: "https://github.com/shenxianovo", icon: GithubIcon }
-const email: Social = { label: "邮箱", href: "mailto:shenxianovo@gmail.com", icon: Mail }
+const emailAddress = "shenxianovo@gmail.com"
+const email: Social = { label: "邮箱", href: `mailto:${emailAddress}`, icon: Mail }
 
 export const socials: Social[] = [
   github,
@@ -141,11 +142,15 @@ export const projectsPage = {
 }
 
 export const resumePage = {
-  // The first contact is the primary action; text is shown as written.
-  contacts: [
-    { ...email, text: "shenxianovo@gmail.com" },
-    { ...github, text: "github.com/shenxianovo" },
-  ],
+  // The public page hides the real name; the PDF goes out by email.
+  request: {
+    ...email,
+    href: `${email.href}?subject=${encodeURIComponent("PDF 简历")}`,
+    text: "获取 PDF 简历",
+  },
+  copyEmail: { address: emailAddress, label: "复制邮箱", done: "已复制" },
+  github: { ...github, text: "github.com/shenxianovo" },
+  redacted: { label: "已隐藏姓名" },
   tocLabel: "简历目录",
   modesLabel: "显示详略",
   modes: { brief: "摘要", full: "完整" },

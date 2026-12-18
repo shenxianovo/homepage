@@ -44,7 +44,11 @@ _Avoid_: Experience、时间线
 
 **Resume Entry（简历条目）**：
 分类下的一段具体经历，例如一段实习、一所学校或一个项目。基本情况和其他可以直接承载内容，不强制包含条目。
+机构经历可带 `logo`（图放 `public/images/resume/`），个人项目和社团不带。
 _Avoid_: 卡片、时间线节点
+
+**Redacted（涂黑姓名）**：
+公开简历不写真名，MDX 里用 `<Redacted />` 占位。PDF 简历由访客发邮件获取，入口文案在 `data/site.tsx` 的 `resumePage`。
 
 ## 内容管道
 
