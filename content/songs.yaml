@@ -254,7 +254,7 @@
   composer: カンザキイオリ
   range: "A3-G#5"
   links:
-  - https://www.bilibili.com/video/BV1v84y1o7Cp
+  - https://www.bilibili.com/video/BV1CGdAYoEJJ
 
 - title: あの春を返して
   artist: [ カンザキイオリ, 鏡音レン ]
@@ -345,7 +345,7 @@
   composer: いよわ
   range: "G#3-G#6"
   links:
-  - https://www.bilibili.com/video/BV1c4iEB5ECw
+  - https://www.bilibili.com/video/BV1R14y187kf
   status: learning
 
 - title: 猛独が襲う
@@ -1052,7 +1052,7 @@
 
 - title: 運命に賭けたい論理
   artist: [ トゲナシトゲアリ ]
-  lyricist: A3-F5
+  range: "A3-F5"
   links:
   - https://www.bilibili.com/video/BV17i4y1a7Aq
 
@@ -1324,740 +1324,1602 @@
 
 - title: "エウレカ"
   artist: [ なとり ]
+  range: "A2-B4"
   links:
   - https://www.bilibili.com/video/BV17X4y1q7a8
 
 - title: "丸ノ内サディスティック"
   artist: [ 椎名林檎 ]
+  range: "A3-G5"
   links:
   - https://www.bilibili.com/video/BV1Qa9uYnEAN
 
 - title: "けっかおーらい"
   artist: [ こっちのけんと ]
+  range: "A2-G4"
   links:
   - https://www.bilibili.com/video/BV1ykdJY3ELK
 
 - title: "金木犀"
   artist: [ なとり ]
+  range: "G2-A4"
   links:
   - https://www.bilibili.com/video/BV1mj411C7RD
 
 - title: "にわかには信じがたいものです"
   artist: [ なとり ]
+  range: "A#2-D#4"
   links:
   - https://www.bilibili.com/video/BV1aasizeEn3
 
 - title: "ラブソング"
   artist: [ なとり ]
+  range: "G2-A#4"
   links:
   - https://www.bilibili.com/video/BV1Qr421g7W1
 
 - title: "セレナーデ"
   artist: [ なとり ]
+  range: "F#2-B4"
   links:
   - https://www.bilibili.com/video/BV1KqzLBDEGg
 
 - title: "フライデー・ナイト"
   artist: [ なとり ]
+  range: "G2-F4"
   links:
   - https://www.bilibili.com/video/BV1PT411B7iv
 
 - title: "YELLOW"
   artist: [ 神山羊 ]
+  range: "A2-F4"
   links:
   - https://www.bilibili.com/video/BV1YP4y1877f
 
 - title: "Overdose"
   artist: [ なとり ]
+  range: "G2-E4"
   links:
   - https://www.bilibili.com/video/BV13W4y157kf
 
 - title: "嘘月"
   artist: [ ヨルシカ ]
+  range: "C4-D5"
   links:
   - https://www.bilibili.com/video/BV1BN411W7g7
 
 - title: "カトラリー"
   artist: [ 有機酸, 初音ミク ]
+  range: "G#3-D5"
   links:
   - https://www.bilibili.com/video/BV1aW411t777
 
 - title: "ビバリウム"
   artist: [ Ado ]
+  range: "F#3-A5"
   links:
   - https://www.bilibili.com/video/BV18bAazeEEP
 
 - title: "ただ声一つ"
   artist: [ ロクデナシ ]
+  range: "A#3-F#5"
   links:
   - https://www.bilibili.com/video/BV1Ji4y1R7Af
 
 - title: "ハロ/ハワユ"
   artist: [ ナノウ, 初音ミク ]
+  range: "B3-C#5"
   links:
   - https://www.bilibili.com/video/BV1Ns41187cH
 
 - title: "戸惑いテレパシー"
   artist: [ 花譜 ]
+  range: "A#3-F5"
   links:
   - https://www.bilibili.com/video/BV1og4y1i7KE
 
 - title: "わたしの線香"
   artist: [ 花譜 ]
+  range: "B3-D5"
   links:
   - https://www.bilibili.com/video/BV1iZ4y1k7Zm
 
 - title: "Astronomy"
   artist: [ Empty old City ]
+  range: "F#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1ZgyoYBEPw
 
 - title: "例えば"
   artist: [ 花譜 ]
+  range: "D4-G5"
   links:
   - https://www.bilibili.com/video/BV1Rb4y1f7BE
 
 - title: "エリカ"
   artist: [ 花譜 ]
+  range: "A#3-F5"
   links:
   - https://www.bilibili.com/video/BV1AJ411875W
 
 - title: "心臓と絡繰"
   artist: [ 花譜 ]
+  range: "A3-F#5"
   links:
   - https://www.bilibili.com/video/BV1cJ41187UD
 
 - title: "彷徨い"
   artist: [ 花譜 ]
+  range: "D#4-G#5"
   links:
   - https://www.bilibili.com/video/BV1na4y1L7zt
 
 - title: "人を気取る"
   artist: [ 花譜 ]
+  range: "D#4-D5"
   links:
   - https://www.bilibili.com/video/BV1kA411S7Eb
 
 - title: "忘れてしまえ"
   artist: [ 花譜 ]
+  range: "C4-F5"
   links:
   - https://www.bilibili.com/video/BV1wJ41187mP
 
 - title: "魔女"
   artist: [ 花譜 ]
+  range: "G#3-F5"
   links:
   - https://www.bilibili.com/video/BV1FJ41187QY
 
 - title: "糸"
   artist: [ 花譜 ]
+  range: "D4-G5"
   links:
   - https://www.bilibili.com/video/BV1CJ411b7Ym
 
 - title: "夜が降り止む前に"
   artist: [ 花譜 ]
+  range: "D4-E5"
   links:
   - https://www.bilibili.com/video/BV1wJ41187KH
 
 - title: "世惑い子"
   artist: [ 花譜 ]
+  range: "G#3-F#5"
   links:
   - https://www.bilibili.com/video/BV1vF411Y7MF
 
 - title: "海に化ける"
   artist: [ 花譜 ]
+  range: "A#3-G#5"
   links:
   - https://www.bilibili.com/video/BV1g54y1p7t5
 
 - title: "畢生よ"
   artist: [ 花譜 ]
+  range: "D#4-F5"
   links:
   - https://www.bilibili.com/video/BV1Nf4y197dL
 
 - title: "過去を喰らう"
   artist: [ 花譜 ]
+  range: "A#3-G5"
   links:
   - https://www.bilibili.com/video/BV1wJ41187Kd
 
 - title: "邂逅"
   artist: [ 花譜 ]
+  range: "G3-G#5"
   links:
   - https://www.bilibili.com/video/BV1oP41127kA
 
 - title: "雛鳥"
   artist: [ 花譜 ]
+  range: "A#3-G#5"
   links:
   - https://www.bilibili.com/video/BV1wJ411873J
 
 - title: "そして花になる"
   artist: [ 花譜 ]
+  range: "D4-E5"
   links:
   - https://www.bilibili.com/video/BV1AJ41187Qi
 
 - title: "メイドノココロハ アヤツリドール"
   artist: [ 森羅万象 ]
+  range: "A#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1vjHxeCEKM
 
 - title: "それはきっと夏だった"
   artist: [ 鹿乃 ]
+  range: "A3-F5"
   links:
   - https://www.bilibili.com/video/BV19V411m79M
 
 - title: "あれが恋だったのかな"
   artist: [ くじら, にしな ]
+  range: "C4-F5"
   links:
   - https://www.bilibili.com/video/BV16x4y1t71N
 
 - title: "我がまま"
   artist: [ くじら ]
+  range: "E3-F5"
   links:
   - https://www.bilibili.com/video/BV1tx4y1t7N7
 
 - title: "君の知らない物語"
   artist: [ supercell ]
+  range: "A3-D5"
   links:
   - https://www.bilibili.com/video/BV1gR4y197M8
 
 - title: "オレンジ"
   artist: [ トーマ, 初音ミク ]
+  range: "D3-B5"
   links:
   - https://www.bilibili.com/video/BV1Cx411F7EW
 
 - title: "シャルル"
   artist: [ バルーン, flower ]
+  range: "A#3-A#5"
   links:
   - https://www.bilibili.com/video/BV1gs41147c8
 
 - title: "Little Traveler"
   artist: [ ジミーサムP, 初音ミク ]
+  range: "G#3-E5"
   links:
   - https://www.bilibili.com/video/BV1ax411c7yb
 
 - title: "透明エレジー"
   artist: [ n-buna, GUMI ]
+  range: "C#4-B5"
   links:
   - https://www.bilibili.com/video/BV1wa4y1K7Dv
 
 - title: "向日葵"
   artist: [ n-buna ]
+  range: "A2-F#4"
   links:
   - https://www.bilibili.com/video/BV1JZ3gzCEUf
 
 - title: "花も騒めく"
   artist: [ ヨルシカ ]
+  range: "A#3-C5"
   links:
   - https://www.bilibili.com/video/BV1k5AfzZEsi
 
 - title: "薄れる"
   artist: [ rinri, 裏命 ]
+  range: "G3-G5"
   links:
   - https://www.bilibili.com/video/BV1J5wNzKEPL
 
 - title: "ドーナツホール"
   artist: [ ハチ, GUMI ]
+  range: "E3-G4"
   links:
   - https://www.bilibili.com/video/BV1hZGbzJE7U
 
 - title: "あんたは死んだ"
   artist: [ カンザキイオリ, 重音テト ]
+  range: "E3-E5"
   links:
   - https://www.bilibili.com/video/BV1fFTNzVExJ
 
 - title: "のろい"
   artist: [ 黒うさぎ, 重音テト ]
+  range: "G3-A5"
   links:
   - https://www.bilibili.com/video/BV1fcXbYJECj
 
 - title: "爆弾"
   artist: [ カンザキイオリ ]
+  range: "E3-E4"
   links:
   - https://www.bilibili.com/video/BV1iwFqz2E9e
 
 - title: "リーパー"
   artist: [ 読谷あかね, 重音テト ]
+  range: "A#3-E5"
   links:
   - https://www.bilibili.com/video/BV16trKBXEQU
 
 - title: "ファシネイター"
   artist: [ MARETU, 初音ミク ]
+  range: "E3-G5"
   links:
   - https://www.bilibili.com/video/BV1YNvvBzEe6
 
 - title: "アポフェニア"
   artist: [ 黒うさぎ, 重音テト ]
+  range: "A3-A5"
   links:
   - https://www.bilibili.com/video/BV13R1vBaEjz
 
 - title: "ネオンドール"
   artist: [ 読谷あかね, 重音テト ]
+  range: "D3-G5"
   links:
   - https://www.bilibili.com/video/BV1fb1MBeETu
 
 - title: "プロポーズ"
   artist: [ なとり ]
+  range: "A#2-A4"
   links:
   - https://www.bilibili.com/video/BV1tnTNzfEYg
 
 - title: "女の子になりたい"
   artist: [ まふまふ ]
+  range: "D#3-D#5"
   links:
   - https://www.bilibili.com/video/BV1nE41117Gi
 
 - title: "闇に溶けてく"
   artist: [ トゲナシトゲアリ ]
+  range: "B3-E5"
   links:
   - https://www.bilibili.com/video/BV1ZFHMehEws
 
 - title: "踊り子"
   artist: [ Vaundy ]
+  range: "E3-G4"
   links:
   - https://www.bilibili.com/video/BV1u44y1Y79N
 
 - title: "転生林檎"
   artist: [ ピノキオピー, 初音ミク ]
+  range: "A#3-F5"
   links:
   - https://www.bilibili.com/video/BV1EY4y1V71F
 
 - title: "鯨の落ちる街"
   artist: [ ロクデナシ ]
+  range: "A3-E5"
   links:
   - https://www.bilibili.com/video/BV1tPBLBJEKC
 
 - title: "おじゃま虫"
   artist: [ DECO*27, 初音ミク ]
+  range: "B3-C#5"
   links:
   - https://www.bilibili.com/video/BV17s411Z7yU
 
 - title: "ロキ"
   artist: [ みきとP, 鏡音リン ]
+  range: "A3-E5"
   links:
   - https://www.bilibili.com/video/BV17g4y177oC
 
 - title: "おじゃま虫Ⅱ"
   artist: [ DECO*27, 初音ミク ]
+  range: "B3-C#5"
   links:
   - https://www.bilibili.com/video/BV1ny4y1M7Rs
 
 - title: "好き！雪！本気マジック"
   artist: [ Mitchie M, 初音ミク ]
+  range: "B3-E5"
   links:
   - https://www.bilibili.com/video/BV1Nx411N7cR
 
 - title: "海を泳ぐ月"
   artist: [ 40mP, LUMi ]
+  range: "G#3-D5"
   links:
   - https://www.bilibili.com/video/BV1HK411J7Hi
 
 - title: "ロミオとシンデレラ"
   artist: [ doriko, 初音ミク ]
+  range: "G#3-D#5"
   links:
   - https://www.bilibili.com/video/BV1dg4y1776J
 
 - title: "Heavenly Me"
   artist: [ AIYUE, 理名 ]
+  range: "G#3-G5"
   links:
   - https://www.bilibili.com/video/BV18JGbzjEn4
 
 - title: "夏夢ノイジー"
   artist: [ 亜咲花 ]
+  range: "F#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1oW4y1a7SA
 
 - title: "回夏"
   artist: [ cadode ]
+  range: "C#3-A4"
   links:
   - https://www.bilibili.com/video/BV1qa411e7SG
 
 - title: "失恋ソング沢山聴いて 泣いてばかりの私はもう。"
   artist: [ りりあ。 ]
+  range: "B3-D5"
   links:
   - https://www.bilibili.com/video/BV1894y1X763
 
 - title: "Little Bouquet"
   artist: [ Aimer ]
+  range: "G3-C#5"
   links:
   - https://www.bilibili.com/video/BV1nm1uB3E4i
 
 - title: "鬼の居ぬ間に"
   artist: [ 羽生まゐご ]
+  range: "E3-G#5"
   links:
   - https://www.bilibili.com/video/BV1hJ411K799
 
 - title: "抜刀"
   artist: [ 羽生まゐご, 花譜 ]
+  range: "A3-G#5"
   links:
   - https://www.bilibili.com/video/BV1Mu411S7BS
 
 - title: "我愛メイデン"
   artist: [ 羽生まゐご ]
+  range: "A3-G5"
   links:
   - https://www.bilibili.com/video/BV12q4Zz4E6c
 
 - title: "ぼくのかみさま"
   artist: [ 羽生まゐご ]
+  range: "A3-G5"
   links:
   - https://www.bilibili.com/video/BV1mq4Zz4Eb5
 
 - title: "オノマトペ"
   artist: [ 羽生まゐご, りりあ。 ]
+  range: "F#3-D5"
   links:
   - https://www.bilibili.com/video/BV1q44y1z7Vg
 
 - title: "君色に染まる"
   artist: [ TOKOTOKO（西沢さんP）, GUMI ]
+  range: "G3-D5"
   links:
   - https://www.bilibili.com/video/BV12b411h7e2
 
 - title: "夜もすがら君想ふ"
   artist: [ TOKOTOKO（西沢さんP）, GUMI ]
+  range: "A#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1rt42137DA
 
 - title: "少年少女"
   artist: [ カンザキイオリ ]
+  range: "C#3-G#4"
   links:
   - https://www.bilibili.com/video/BV1rm4y1E7SN
 
 - title: "君の肺には宇宙が広がっている"
   artist: [ カンザキイオリ ]
+  range: "F3-D5"
   links:
   - https://www.bilibili.com/video/BV1zpxvzyE6B
 
 - title: "Connecting"
   artist: [ halyosy, 初音ミク, 鏡音リン, 鏡音レン, 巡音ルカ, KAITO, MEIKO ]
+  range: "D#3-A5"
   links:
   - https://www.bilibili.com/video/BV1Mx411N7ZG
 
 - title: "ツギハギスタッカート"
   artist: [ とあ, 初音ミク ]
+  range: "E3-E6"
   links:
   - https://www.bilibili.com/video/BV1vs411D7JZ
 
 - title: "帝国少女"
   artist: [ R Sound Design, 初音ミク ]
+  range: "B3-F#5"
   links:
   - https://www.bilibili.com/video/BV1Ni4y1g7oN
 
 - title: "アイロニ"
   artist: [ すこっぷ, 初音ミク ]
+  range: "A3-F5"
   links:
   - https://www.bilibili.com/video/BV1NNQkYwE1S
 
 - title: "Pastoral"
   artist: [ Aimer ]
+  range: "G3-D5"
   links:
   - https://www.bilibili.com/video/BV1tqnuzrEfE
 
 - title: "ひとりごと"
   artist: [ Omoinotake ]
+  range: "D#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1ZdZRYKEYJ
 
 - title: "クスシキ"
   artist: [ Mrs. GREEN APPLE ]
+  range: "E3-D5"
   links:
   - https://www.bilibili.com/video/BV1w1M6zWExH
 
 - title: "幸せのレシピ"
   artist: [ 平井大 ]
+  range: "B2-A4"
   links:
   - https://www.bilibili.com/video/BV1PxrCYgEH2
 
 - title: "百花繚乱"
   artist: [ 幾田りら ]
+  range: "C4-D#5"
   links:
   - https://www.bilibili.com/video/BV1H1r6YfEwW
 
 - title: "ギフト"
   artist: [ 内緒のピアス, 可不 ]
+  range: "G#3-G#5"
   links:
   - https://www.bilibili.com/video/BV1ii421y7SV
 
 - title: "バースデイ"
   artist: [ 内緒のピアス, 可不 ]
+  range: "C#4-F#5"
   links:
   - https://www.bilibili.com/video/BV1bM411o71q
 
 - title: "プロポーズ"
   artist: [ 内緒のピアス, 可不 ]
+  range: "F#4-G5"
   links:
   - https://www.bilibili.com/video/BV1HnATeWEcz
 
 - title: "死ぬとき死ねばいい"
   artist: [ カンザキイオリ ]
+  range: "C3-B4"
   links:
   - https://www.bilibili.com/video/BV1u4eWzQEU6
 
 - title: "春嵐"
   artist: [ john, 初音ミク ]
+  range: "C4-G5"
   links:
   - https://www.bilibili.com/video/BV1MqKXz8Epm
 
 - title: "メズマライザー"
   artist: [ サツキ, 初音ミク, 重音テト ]
+  range: "A#3-C#6"
   links:
   - https://www.bilibili.com/video/BV15J4m1A7qy
 
 - title: "BAD SURPRISE"
   artist: [ 天狼群 ]
+  range: "A#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1KG3vzHEW3
 
 - title: "宇宙の季節"
   artist: [ Lanndo, Eve, suis ]
+  range: "G#2-D#5"
   links:
   - https://www.bilibili.com/video/BV1cU4y1H7PS
 
 - title: "のだ"
   artist: [ 大漠波新, ずんだもん, 初音ミク, 重音テト ]
+  range: "A3-G5"
   links:
   - https://www.bilibili.com/video/BV1fQ4y1J7Ga
 
 - title: "抜錨"
   artist: [ ナナホシ管弦楽団, 巡音ルカ ]
+  range: "G3-G5"
   links:
   - https://www.bilibili.com/video/BV1zW411w72j
 
 - title: "すーぱーびっぐらぶ！"
   artist: [ 天狼群 ]
+  range: "C4-D5"
   links:
   - https://www.bilibili.com/video/BV1LBGFz6EjS
 
 - title: "God Save The Girls"
   artist: [ 下地紫野 ]
+  range: "A#3-C5"
   links:
   - https://www.bilibili.com/video/BV1es411s7by
 
 - title: "ウィークエンドロール"
   artist: [ halca ]
+  range: "G#3-D#5"
   links:
   - https://www.bilibili.com/video/BV1PuLczcEWZ
 
 - title: "ハッピーラッキーチャッピー"
   artist: [ ano ]
+  range: "G3-D5"
   links:
   - https://www.bilibili.com/video/BV1cT7eztE8w
 
 - title: "アンビバレント"
   artist: [ Uru ]
+  range: "G3-D5"
   links:
   - https://www.bilibili.com/video/BV1Ha4y1y78W
 
 - title: "愛は薬"
   artist: [ wacci ]
+  range: "D#3-G#4"
   links:
   - https://www.bilibili.com/video/BV1XW4y1P72K
 
 - title: "雪中花"
   artist: [ きしかな子 ]
+  range: "A3-C5"
   links:
   - https://www.bilibili.com/video/BV1HQ4y1u7io
 
 - title: "明日を訪ねて"
   artist: [ XAI ]
+  range: "G3-C5"
   links:
   - https://www.bilibili.com/video/BV1QQ4y1x71A
 
 - title: "CHASE!"
   artist: [ 優木せつ菜 ]
+  range: "G#3-E5"
   links:
   - https://www.bilibili.com/video/BV1BL4y1c7S3
 
 - title: "虹色Passions！"
   artist: [ 虹ヶ咲学園スクールアイドル同好会 ]
+  range: "B3-D5"
   links:
   - https://www.bilibili.com/video/BV1Nv411C7Fk
 
 - title: "NEO SKY, NEO MAP!"
   artist: [ 虹ヶ咲学園スクールアイドル同好会 ]
+  range: "B3-D5"
   links:
   - https://www.bilibili.com/video/BV1E5411P7Cb
 
 - title: "想風"
   artist: [ 大原ゆい子 ]
+  range: "G#3-F5"
   links:
   - https://www.bilibili.com/video/BV1184y1d7wi
 
 - title: "アイコトバ"
   artist: [ アイナ・ジ・エンド ]
+  range: "F3-G5"
   links:
   - https://www.bilibili.com/video/BV1ne41197yq
 
 - title: "花になって"
   artist: [ 緑黄色社会 ]
+  range: "A3-D5"
   links:
   - https://www.bilibili.com/video/BV1DQ4y1s7DE
 
 - title: "マドローム"
   artist: [ いえぬ, 初音ミク, 重音テト ]
+  range: "A3-G#5"
   links:
   - https://www.bilibili.com/video/BV1W1421C7V5
 
 - title: "愛♡スクリ～ム！"
   artist: [ AiScReam ]
+  range: "A#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1kafaY7ERC
 
 - title: "ういこうせん"
   artist: [ しぐれうい ]
+  range: "A3-D5"
   links:
   - https://www.bilibili.com/video/BV1nu7pz4EoG
 
 - title: "星の奏でる歌 (Duet Ver.)"
   artist: [ 椎名まゆり（CV. 花澤香菜）, 椎名かがり（CV. 潘めぐみ） ]
+  range: "A#3-C#5"
   links:
   - https://www.bilibili.com/video/BV15W411r7rG
 
 - title: "ライア"
   artist: [ Zwei ]
+  range: "F3-C5"
   links:
   - https://www.bilibili.com/video/BV1Rq4y1P7EH
 
 - title: "ファティマ"
   artist: [ いとうかなこ ]
+  range: "B3-A#4"
   links:
   - https://www.bilibili.com/video/BV1cN4y137YP
 
 - title: "アマデウス"
   artist: [ いとうかなこ ]
+  range: "A3-C#5"
   links:
   - https://www.bilibili.com/video/BV17M4m1X7EL
 
 - title: "ゔるとぅーむ"
   artist: [ 藤原ハガネ, flower, 重音テト ]
+  range: "F#3-F5"
   links:
   - https://www.bilibili.com/video/BV1wG7PzkECc
 
 - title: "些細な幸福だけで灯っていた。"
   artist: [ Kyiku, 星界, 永夜Minus ]
+  range: "D4-C#5"
   links:
   - https://www.bilibili.com/video/BV1D142147hB
 
 - title: "抱きしめて欲しかったなんてね"
   artist: [ モ葛, 可不 ]
+  range: "A3-A#5"
   links:
   - https://www.bilibili.com/video/BV15bGqzGEtz
 
 - title: "ハイド・アンド・シーフ"
   artist: [ ヤマギシコージ, 初音ミク ]
+  range: "B3-D#5"
   links:
   - https://www.bilibili.com/video/BV1WC411s7TU
 
 - title: "Lie"
   artist: [ 雨良 Amala, 重音テト ]
+  range: "C4-F#5"
   links:
   - https://www.bilibili.com/video/BV1HTGdzuENx
 
 - title: "イレギュラーマン"
   artist: [ マサラダ, 重音テト ]
+  range: "C4-G5"
   links:
   - https://www.bilibili.com/video/BV1AHV7zuEkx
 
 - title: "Chimera Theater"
   artist: [ Chromatic, 初音ミク, 重音テト, 亞北ネル ]
+  range: "A#3-A#4"
   links:
   - https://www.bilibili.com/video/BV1zKGkzaEhv
 
 - title: "散財讃歌"
   artist: [ Adeliae, 重音テト ]
+  range: "G#3-F5"
   links:
   - https://www.bilibili.com/video/BV1WH52zREvc
 
 - title: "レムニスケート"
   artist: [ 東京真中, 初音ミク ]
+  range: "E3-F5"
   links:
   - https://www.bilibili.com/video/BV1meVzzzEmp
 
 - title: "かなしばりに遭ったら"
   artist: [ あばらや, 歌愛ユキ, ナースロボ＿タイプＴ ]
+  range: "B3-F#5"
   links:
   - https://www.bilibili.com/video/BV1WLPieVEYy
 
 - title: "マジカル・ライブ・ストリーマー"
   artist: [ ヤマギシコージ, 初音ミク ]
+  range: "C#4-D#5"
   links:
   - https://www.bilibili.com/video/BV1rgAyeREG5
 
 - title: "桜の戦略"
   artist: [ MIMI, Mo Chen ]
+  range: "C#3-B4"
   links:
   - https://www.bilibili.com/video/BV1LZGyzvE94
 
 - title: "人生はコメディ"
   artist: [ カンザキイオリ, 鏡音リン ]
+  range: "B3-G#5"
   links:
   - https://www.bilibili.com/video/BV1VK4y1b7Yh
 
 - title: "しねばいいのに"
   artist: [ どぶウサギ, KAITO ]
+  range: "A3-F#4"
   links:
   - https://www.bilibili.com/video/BV1q84y1o7d5
 
 - title: "シークレット・シーカー"
   artist: [ ヤマギシコージ, 初音ミク ]
+  range: "B3-F#5"
   links:
   - https://www.bilibili.com/video/BV1o4xweWEQs
 
 - title: "四畳半の天象儀"
   artist: [ ふっち, NAKUMO ]
+  range: "G3-G#4"
   links:
   - https://www.bilibili.com/video/BV1xGZhYEE3c
 
 - title: "わたしに花束"
   artist: [ Ado ]
+  range: "G3-D#5"
   links:
   - https://www.bilibili.com/video/BV12hR1YDEpV
 
 - title: "あの子の消費論"
   artist: [ フロクロ, 重音テト ]
+  range: "F#3-C#5"
   links:
   - https://www.bilibili.com/video/BV1XRW1eKE9t
 
 - title: "ロスト・デリュージョン"
   artist: [ フロクロ, 重音テト ]
+  range: "G3-E5"
   links:
   - https://www.bilibili.com/video/BV1Zm4y147i2
 
 - title: "チープなプロパティ"
   artist: [ フロクロ, 重音テト ]
+  range: "F3-A#5"
   links:
   - https://www.bilibili.com/video/BV1cT421v7nL
 
 - title: "オブソミート"
   artist: [ サツキ, 初音ミク, 重音テト ]
+  range: "G#3-C#6"
   links:
   - https://www.bilibili.com/video/BV1BrDAYME8o
 
 - title: "Our Oath"
   artist: [ Chinozo, flower, 可不 ]
+  range: "A#3-G#5"
   links:
   - https://www.bilibili.com/video/BV1M2ZbY7E2W
 
 - title: "ラットホープ"
   artist: [ kemu, GUMI ]
+  range: "E3-F5"
   links:
   - https://www.bilibili.com/video/BV1k8RNYFEDg
 
 - title: "アンコールダンス"
   artist: [ MIMI, 重音テト ]
+  range: "D#4-F5"
   links:
   - https://www.bilibili.com/video/BV1JyQwYGEdA
 
 - title: "巫"
   artist: [ 柊マグネタイト, 羽累 ]
+  range: "G#3-G5"
   links:
   - https://www.bilibili.com/video/BV1zu4y1R7RY
 
 - title: "ユニ"
   artist: [ 柊マグネタイト, 初音ミク, GUMI ]
+  range: "G#3-G#5"
   links:
   - https://www.bilibili.com/video/BV1sN411U7nN
 
 - title: "再見ロマネスク"
   artist: [ 柊マグネタイト, 花隈千冬 ]
+  range: "G3-F5"
   links:
   - https://www.bilibili.com/video/BV1Rk4y1i7Av
 
 - title: "イカサマライフゲイム"
   artist: [ kemu, GUMI ]
+  range: "F3-F5"
   links:
   - https://www.bilibili.com/video/BV14k4y177Z8
+
+- title: "ゴーストアベニュー"
+  artist: [ Eve ]
+  range: "F#2-F#4"
+  links:
+  - https://www.bilibili.com/video/BV1zzuMzcExn
+  status: learning
+
+- title: "だから僕は僕を手放す"
+  artist: [ WEAVER ]
+  range: "C#3-A#4"
+  links:
+  - https://www.bilibili.com/video/BV184411t7vs
+  status: learning
+
+- title: "文学講義"
+  artist: [ 水槽, 相沢 ]
+  range: "G#3-E5"
+  links:
+  - https://www.bilibili.com/video/BV1ti421U7Mr
+  status: learning
+
+- title: "さがさないでください"
+  artist: [ 由涼りか, sekai, x0o0x_ ]
+  range: "A3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1ScdSBcEdg
+  status: learning
+
+- title: "寄り酔い"
+  artist: [ 和ぬか ]
+  range: "E3-G#4"
+  links:
+  - https://www.bilibili.com/video/BV1BsW5exE1r
+  status: learning
+
+- title: "outcry"
+  artist: [ あたらよ ]
+  range: "A3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1ci9dYNEyU
+  status: learning
+
+- title: "晴るる"
+  artist: [ あたらよ ]
+  range: "F3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1CQFjeGEmA
+  status: learning
+
+- title: "また夏を追う"
+  artist: [ あたらよ ]
+  range: "G3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1mUAzeWEkr
+  status: learning
+
+- title: "僕は..."
+  artist: [ あたらよ ]
+  range: "C#3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1hyFaeAE4J
+  status: learning
+
+- title: "夏霞"
+  artist: [ あたらよ ]
+  range: "G2-D5"
+  links:
+  - https://www.bilibili.com/video/BV1L9weeQEid
+  status: learning
+
+- title: "願い～あの頃のキミへ～"
+  artist: [ 當山みれい ]
+  range: "A3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV15U4y1B7qa
+  status: learning
+
+- title: "10月無口な君を忘れる"
+  artist: [ あたらよ ]
+  range: "C3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1b3wvegEK5
+  status: learning
+
+- title: "Something Comforting"
+  artist: [ 花譜 ]
+  range: "D#4-C5"
+  links:
+  - https://www.bilibili.com/video/BV1YvsP6wEZp
+  status: learning
+
+- title: "あのね"
+  artist: [ ナナツカゼ ]
+  range: "G3-A#5"
+  links:
+  - https://www.bilibili.com/video/BV16cisBxEDD
+  note: Connect the World
+  status: learning
+
+- title: "風の中は走るっきゃないっ！"
+  artist: [ 三月のパンタシア ]
+  range: "A#3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1q2Hj6aEVZ
+  status: learning
+
+- title: "グッバイ宣言"
+  artist: [ まふまふ ]
+  range: "C4-G5"
+  links:
+  - https://www.bilibili.com/video/BV1bB4y1A7FA
+  status: learning
+
+- title: "栞"
+  artist: [ まふまふ ]
+  range: "C#3-E5"
+  links:
+  - https://www.bilibili.com/video/BV17m4y1o7zv
+  status: learning
+
+- title: "死んだらどこへ行くのかな"
+  artist: [ まふまふ ]
+  range: "F#3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1DmW4zBETk
+  status: learning
+
+- title: "アスノヨゾラ哨戒班"
+  artist: [ まふまふ ]
+  range: "E3-C#6"
+  links:
+  - https://www.bilibili.com/video/BV1A4AczvE8B
+  note: Arrange ver.
+  status: learning
+
+- title: "少女レイ"
+  artist: [ まふまふ ]
+  range: "G#3-F5"
+  links:
+  - https://www.bilibili.com/video/BV1UttN6iEvf
+  status: learning
+
+- title: "シャルル"
+  artist: [ まふまふ ]
+  range: "A3-A#5"
+  links:
+  - https://www.bilibili.com/video/BV1XE411f7Fa
+  status: learning
+
+- title: "だれかの心臓になれたなら"
+  artist: [ まふまふ ]
+  range: "G#3-C6"
+  links:
+  - https://www.bilibili.com/video/BV1j7411Y7WH
+  status: learning
+
+- title: "東京テディベア"
+  artist: [ まふまふ ]
+  range: "E3-A#5"
+  links:
+  - https://www.bilibili.com/video/BV1EAnG6HEzj
+  note: 2026 Arrange ver.
+  status: learning
+
+- title: "ハローアフターダーク"
+  artist: [ After the Rain ]
+  range: "E3-E5"
+  links:
+  - https://www.bilibili.com/video/BV1Ycnb6oESh
+  status: learning
+
+- title: "雲を抜け風下へ私だけ"
+  artist: [ ヨルシカ ]
+  range: "G#3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1HJpq6eEf6
+  status: learning
+
+- title: "爆弾魔"
+  artist: [ ヨルシカ ]
+  range: "D#3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1p5h1z8Eht
+  status: learning
+
+- title: "あかねさす頃"
+  artist: [ ずっと真夜中でいいのに。 ]
+  range: "A3-E5"
+  links:
+  - https://www.bilibili.com/video/BV1deH96NEFL
+  status: learning
+
+- title: "エルマ"
+  artist: [ ヨルシカ ]
+  range: "A3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1AJtMzSEzg
+  status: learning
+
+- title: "群青讃歌"
+  artist: [ Eve, 初音ミク ]
+  range: "G2-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1zv411G79U
+  status: learning
+
+- title: "平行線"
+  artist: [ Eve, suis ]
+  range: "G#2-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1r541177qL
+  status: learning
+
+- title: "心予報"
+  artist: [ Eve ]
+  range: "A#2-E5"
+  links:
+  - https://www.bilibili.com/video/BV1P7411B71g
+  status: learning
+
+- title: "アイオライト"
+  artist: [ Eve ]
+  range: "F3-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1wV1LBfEqk
+  status: learning
+
+- title: "lazy cat"
+  artist: [ Eve ]
+  range: "A2-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1yzB9Y8ELH
+  status: learning
+
+- title: "Underdog"
+  artist: [ Eve ]
+  range: "D3-D5"
+  links:
+  - https://www.bilibili.com/video/BV11FSLBGE35
+  status: learning
+
+- title: "風のアンセム"
+  artist: [ Eve, suis ]
+  range: "A2-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1DDojBrEBM
+  status: learning
+
+- title: "遊生夢死"
+  artist: [ Eve ]
+  range: "E3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1Th411p7jY
+  status: learning
+
+- title: "逃避行"
+  artist: [ Eve ]
+  range: "C3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1Re411r7Ry
+  status: learning
+
+- title: "AIYOU"
+  artist: [ Eve ]
+  range: "A#2-G4"
+  links:
+  - https://www.bilibili.com/video/BV1mFam68EWm
+  status: learning
+
+- title: "鬼事"
+  artist: [ 中島健人 ]
+  range: "E3-B4"
+  links:
+  - https://www.bilibili.com/video/BV1vWKj6pEPf
+  status: learning
+
+- title: "はるのとなり"
+  artist: [ 佐々木恵梨 ]
+  range: "G3-C5"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=1
+  status: learning
+
+- title: "Seize The Day"
+  artist: [ 亜咲花 ]
+  range: "A#3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=2
+  status: learning
+
+- title: "ふゆびより"
+  artist: [ 佐々木恵梨 ]
+  range: "A3-E5"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=3
+  status: learning
+
+- title: "SHINY DAYS"
+  artist: [ 亜咲花 ]
+  range: "C4-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=4
+  status: learning
+
+- title: "Replay"
+  artist: [ LONGMAN ]
+  range: "G#3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=5
+  status: learning
+
+- title: "The Sunshower"
+  artist: [ 亜咲花 ]
+  range: "G3-B4"
+  links:
+  - https://www.bilibili.com/video/BV1kT4y1T7yE?p=6
+  status: learning
+
+- title: "エコーノイズ"
+  artist: [ 花譜 ]
+  range: "D4-F5"
+  links:
+  - https://www.bilibili.com/video/BV1iXVd6HEM4
+  status: learning
+
+- title: "ワールドイズマイン"
+  artist: [ かぐや, 月見ヤチヨ ]
+  range: "A#3-F5"
+  links:
+  - https://www.bilibili.com/video/BV1LCzTByEBY?p=4
+  note: 超かぐや姫! CPK! Remix
+  status: learning
+
+- title: "ハッピーシンセサイザ"
+  artist: [ かぐや ]
+  range: "C4-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1LCzTByEBY?p=6
+  note: 超かぐや姫!
+  status: learning
+
+- title: "メルト"
+  artist: [ かぐや ]
+  range: "A3-F5"
+  links:
+  - https://www.bilibili.com/video/BV1LCzTByEBY?p=10
+  note: 超かぐや姫! CPK! Remix
+  status: learning
+
+- title: "ラビットホール"
+  artist: [ 重音テト ]
+  range: "G3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1Du41137HY
+  status: learning
+
+- title: "熱異常"
+  artist: [ 重音テト ]
+  range: "A#3-C#6"
+  links:
+  - https://www.bilibili.com/video/BV1c4iEB5ECw
+  status: learning
+
+- title: "薄采ディスプレイ"
+  artist: [ トゲナシトゲアリ ]
+  range: "C4-D5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=10
+  status: learning
+
+- title: "蜃気楼ニ問フ"
+  artist: [ トゲナシトゲアリ ]
+  range: "F#3-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=11
+  status: learning
+
+- title: "もう何もいらない未来"
+  artist: [ トゲナシトゲアリ ]
+  range: "G3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=13
+  status: learning
+
+- title: "命をくれよ"
+  artist: [ トゲナシトゲアリ ]
+  range: "G3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=14
+  status: learning
+
+- title: "arrow"
+  artist: [ トゲナシトゲアリ ]
+  range: "F#3-F5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=15
+  status: learning
+
+- title: "荊の薔薇"
+  artist: [ トゲナシトゲアリ ]
+  range: "F#3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1HJBTYoEjc?p=16
+  status: learning
+
+- title: "やじるし→"
+  artist: [ ぽかぽかイオン ]
+  range: "A#3-E5"
+  links:
+  - https://www.youtube.com/watch?v=8e7QKBn3zEk
+  status: learning
+
+- title: "もうじき夏が終わるから"
+  artist: [ n-buna, 初音ミク ]
+  range: "A#3-A#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=1
+  status: learning
+
+- title: "無人駅"
+  artist: [ n-buna, miki ]
+  range: "D4-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=2
+  status: learning
+
+- title: "始発とカフカ"
+  artist: [ n-buna, 初音ミク ]
+  range: "G#3-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=3
+  status: learning
+
+- title: "ウミユリ海底譚"
+  artist: [ n-buna, 初音ミク ]
+  range: "F3-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=4
+  status: learning
+
+- title: "昼青"
+  artist: [ n-buna, 初音ミク ]
+  range: "G#3-A5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=5
+  status: learning
+
+- title: "拝啓、夏に溺れる"
+  artist: [ n-buna, 初音ミク ]
+  range: "B3-B5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=6
+  status: learning
+
+- title: "ヒグレギ"
+  artist: [ n-buna, 初音ミク ]
+  range: "C#4-E5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=7
+  status: learning
+
+- title: "夜祭前に"
+  artist: [ n-buna ]
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=9
+  status: learning
+
+- title: "メリュー"
+  artist: [ n-buna, 初音ミク ]
+  range: "D4-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=10
+  status: learning
+
+- title: "着火、カウントダウン"
+  artist: [ n-buna, miki ]
+  range: "C4-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=11
+  status: learning
+
+- title: "敬具"
+  artist: [ n-buna ]
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=12
+  status: learning
+
+- title: "ずっと空を見ていた"
+  artist: [ n-buna, miki ]
+  range: "C#4-G5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=13
+  status: learning
+
+- title: "夜明けと蛍"
+  artist: [ n-buna, 初音ミク ]
+  range: "F#3-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=14
+  status: learning
+
+- title: "花と水飴、最終電車"
+  artist: [ n-buna, 初音ミク ]
+  range: "A#3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1sUNbehEeo?p=15
+  status: learning
+
+- title: "一重加害"
+  artist: [ DELA, 洛天依, 言和, 乐正绫 ]
+  range: "G#3-C6"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=1
+  note: 妄想症
+  status: learning
+
+- title: "二重变革"
+  artist: [ DELA, 洛天依, 言和 ]
+  range: "B3-A4"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=2
+  note: 妄想症
+  status: learning
+
+- title: "三重爱恋"
+  artist: [ DELA, 洛天依, 言和 ]
+  range: "G3-D#5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=3
+  note: 妄想症
+  status: learning
+
+- title: "四重罪孽"
+  artist: [ DELA, 洛天依, 言和, 乐正绫 ]
+  range: "G3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=4
+  note: 妄想症
+  status: learning
+
+- title: "五重空洞"
+  artist: [ DELA, 洛天依, 乐正绫 ]
+  range: "G3-C5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=5
+  note: 妄想症
+  status: learning
+
+- title: "六重不忠"
+  artist: [ DELA, 洛天依, 言和, 乐正绫 ]
+  range: "A#3-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=6
+  note: 妄想症
+  status: learning
+
+- title: "七重痼病"
+  artist: [ DELA, 洛天依, 言和, 乐正绫 ]
+  range: "A3-A#4"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=7
+  note: 妄想症
+  status: learning
+
+- title: "八重回归·伪"
+  artist: [ DELA, 洛天依, 乐正绫 ]
+  range: "G3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=8
+  note: 妄想症
+  status: learning
+
+- title: "八重回归·真"
+  artist: [ DELA, 洛天依, 乐正绫 ]
+  range: "G3-D5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=9
+  note: 妄想症
+  status: learning
+
+- title: "九重现实"
+  artist: [ DELA, 洛天依, 乐正绫, 言和 ]
+  range: "F3-A#4"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=10
+  note: 妄想症
+  status: learning
+
+- title: "十重告别"
+  artist: [ DELA, 洛天依, 言和, 乐正绫, 双狐座 ]
+  range: "D#3-E5"
+  links:
+  - https://www.bilibili.com/video/BV1gdYezUEBu?p=11
+  note: 妄想症
+  status: learning
+
+- title: "プ・レ・ゼ・ン・ト"
+  artist: [ 下地紫野 ]
+  range: "F3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1es411s7by?p=2
+  status: learning
+
+- title: "せかいが終わるまえに"
+  artist: [ 下地紫野 ]
+  range: "A#3-C#5"
+  links:
+  - https://www.bilibili.com/video/BV1es411s7by?p=3
+  status: learning
+
+- title: "JK"
+  artist: [ iVy ]
+  range: "E4-E5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=1
+  status: learning
+
+- title: "ホワイト・リバー・ジャンクション"
+  artist: [ iVy ]
+  range: "C#4-D#5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=2
+  status: learning
+
+- title: "ヴァンパイア"
+  artist: [ iVy ]
+  range: "A3-F5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=3
+  status: learning
+
+- title: "pupu6"
+  artist: [ iVy ]
+  range: "A#3-G5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=4
+  status: learning
+
+- title: "tea time mystery!"
+  artist: [ iVy ]
+  range: "D#4-G#5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=5
+  status: learning
+
+- title: "any n○ise"
+  artist: [ iVy ]
+  range: "G#3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=6
+  status: learning
+
+- title: "HAVE A NICE DAY millennium＋iVy information"
+  artist: [ iVy ]
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=7
+  status: learning
+
+- title: "楓桜"
+  artist: [ iVy ]
+  range: "A#3-G5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=8
+  status: learning
+
+- title: "トライアンフで誘ってよ"
+  artist: [ iVy ]
+  range: "B3-E5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=9
+  status: learning
+
+- title: "ユーガッタメール"
+  artist: [ iVy ]
+  range: "G3-E5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=10
+  status: learning
+
+- title: "BUNMEI"
+  artist: [ iVy ]
+  range: "D#4-F#5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=11
+  status: learning
+
+- title: "ファミレス☆ロック"
+  artist: [ iVy ]
+  range: "A#3-F5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=12
+  status: learning
+
+- title: "SCF:空蝉"
+  artist: [ iVy ]
+  range: "A#3-F5"
+  links:
+  - https://www.bilibili.com/video/BV12KNEzfEfK?p=13
+  status: learning
+
+- title: "Lie"
+  artist: [ 茨むあん ]
+  range: "B3-F#5"
+  links:
+  - https://www.bilibili.com/video/BV1HTGdzuENx?p=2
+  status: learning
+
+- title: "あの夏が飽和する"
+  artist: [ カンザキイオリ, 花譜 ]
+  range: "C3-G#5"
+  links:
+  - https://www.bilibili.com/video/BV1v84y1o7Cp
+  status: learning
